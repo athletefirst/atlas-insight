@@ -1,0 +1,29 @@
+site_name: Atlas of Insight
+
+theme:
+  name: material
+
+plugins:
+  - search
+  - mkdocs-jupyter:
+      execute: true
+      include_source: true
+
+nav:
+
+  - Home:
+      - Overview: index.md
+
+  - Principles:
+      - Design Principles: principles/DesignPrinciples.md
+      - Naming Convention: principles/NamingConvention.md
+
+  - Patterns:
+      - State Machine: patterns/StateMachinePattern.md
+
+  - ADR:
+      - ADR-0001: adr/ADR-0001-use-exiting.md
+
+  - Experiments:
+      - Idle Detection: notebooks/IdleDetection.ipynb
+      - State Machine: notebooks/StateMachineExperiment.ipynb

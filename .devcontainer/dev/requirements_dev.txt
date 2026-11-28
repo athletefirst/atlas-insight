@@ -3,3 +3,5 @@ build
 pytest
 pytest-cov
 ipykernel
+mkdocs-material
+mkdocs-jupyter

@@ -34,6 +34,16 @@
             "problemMatcher": []
         },
         {
+            "label": "MkDocs Serve",
+            "type": "shell",
+            "command": "mkdocs serve -a 0.0.0.0:8000",
+            "options": {
+                "cwd": "${workspaceFolder}/code"
+            },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
             "label": "build docslib-fat",
             "type": "shell",
             "command": "./gradlew",

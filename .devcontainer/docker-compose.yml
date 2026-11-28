@@ -19,17 +19,12 @@ services:
     tty: true
     command: bash
 
-  mkdocs:
-    image: squidfunk/mkdocs-material
-    container_name: mkdocs
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./:/docs
-    command: serve -a 0.0.0.0:8000
-
   ollama:
-    image: ollama/ollama
+    build:
+      context: "."
+      dockerfile: ./ollama/Dockerfile
+      args:
+        MODELS_FILE: ollama-models.txt
     container_name: ollama
     ports:
       - "11434:11434"

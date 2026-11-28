@@ -1,0 +1,9 @@
+# Ollama models to include during build
+# Specify one model per line (explicitly include a tag rather than omitting it as :latest)
+
+qwen2.5:3b
+
+# Optional models to add as needed
+# qwen2.5-coder:7b
+# llama3.2:3b
+# nomic-embed-text

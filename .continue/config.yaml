@@ -1,0 +1,23 @@
+models:
+  - title: Qwen Coder
+    provider: ollama
+    model: qwen2.5-coder:7b
+    apiBase: http://host.docker.internal:11434
+
+rules:
+  - |
+    Always follow:
+
+    docs/principles/DesignPrinciples.md
+
+    docs/principles/NamingConvention.md
+
+    docs/adr/
+
+    Prefer responsibility-driven naming.
+
+    Prefer domain-specific terminology.
+
+    Avoid generic names such as
+    Manager, Processor, Handler
+    unless responsibility is explicit.

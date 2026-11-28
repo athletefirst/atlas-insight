@@ -61,14 +61,18 @@
 				// "/home/vscode/kotlin-lsp.vsix", // Downloaded by the Dockerfile
 				"fwcd.kotlin",
 				"ms-toolsai.jupyter",
-				"bierner.markdown-mermaid"
+				"continue.continue",
+				"bierner.markdown-mermaid",
+				// "yzhang.markdown-all-in-one",
+				// "DavidAnson.vscode-markdownlint",
+				// "GitHub.vscode-pull-request-github"
 			]
 		}
 	},
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [9000],
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "pip3 --disable-pip-version-check --no-cache-dir install --upgrade -r ./code/docs-book/requirements.txt",
+	"postCreateCommand": "pip3 --disable-pip-version-check --no-cache-dir install --upgrade -r ./code/docs/notebooks/requirements.txt",
 	// Comment out to connect as root instead.
 	"remoteUser": "vscode"
 }
