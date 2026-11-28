@@ -2,4 +2,3 @@ jupyter-book<2.0        # Use version 1.x and explicitly avoid version 2.x
 kotlin-jupyter-kernel
 matplotlib
 numpy
-# sphinxcontrib-mermaid
