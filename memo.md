@@ -1,2 +1,0 @@
-
-https://copilot.cloud.microsoft/chat/share/eyJzaGFyZUlkIjoiNGQ5YmQ0MDctMzUwOC00MWExLWJmNGQtMGZhN2RiYWYxMGE0IiwiY29udmVyc2F0aW9uSWQiOiI0N2UzNjVmMC1kMDhiLTQ3YzctODBiMi00YjUwNDJiZTRkZDgifQ%3D%3D
