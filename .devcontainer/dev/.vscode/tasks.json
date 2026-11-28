@@ -1,0 +1,66 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "install docs-book dependencies",
+            "type": "shell",
+            "command": "pip3",
+            "args": [
+                "--disable-pip-version-check",
+                "--no-cache-dir",
+                "install",
+                "--upgrade",
+                "-r",
+                "requirements.txt"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/code/docs-book" // Set the working directory to 'docs-book' folder
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "build docs-book",
+            "type": "shell",
+            "command": "jupyter-book",
+            "args": [
+                "build",
+                "."
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/code/docs-book" // Set the working directory to 'docs-book' folder
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "build docslib-fat",
+            "type": "shell",
+            "command": "./gradlew",
+            "args": [
+                ":docslib:fat"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/code" // Set the working directory to 'code' folder
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "gradlew clean build",
+            "type": "shell",
+            "command": "./gradlew",
+            "args": [
+                "clean",
+                "build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/code" // Set the working directory to 'code' folder
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

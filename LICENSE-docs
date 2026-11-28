@@ -1,0 +1,75 @@
+Atlas of Insight Documentation License
+
+Copyright (c) 2026 jp-rad
+
+This document defines the licensing terms for the knowledge assets
+contained within the Atlas of Insight repository.
+
+========================================================================
+LICENSED UNDER CC BY-SA 4.0
+========================================================================
+
+Covered Assets
+
+Root Files
+
+- README.md
+
+Directories
+
+- docs/**
+- adr/**
+- notebooks/**
+
+File Types
+
+- *.md
+- *.ipynb
+
+Examples
+
+- README.md
+- docs/principles/DesignPrinciples.md
+- docs/patterns/StateMachinePattern.md
+- docs/glossary/Vocabulary.md
+- adr/ADR-0001-use-exiting.md
+- notebooks/IdleDetection.ipynb
+
+Official License
+
+Human-readable summary:
+
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Full legal text:
+
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+========================================================================
+EXCLUDED FROM THIS LICENSE
+========================================================================
+
+The following files and directories are licensed separately
+under Apache License 2.0.
+
+- .devcontainer/**
+- .vscode/**
+- scripts/**
+
+- docker-compose.yml
+- mkdocs.yml
+- requirements.txt
+
+- *.kt
+- *.java
+- *.py
+- *.sh
+- *.ps1
+
+See LICENSE.
+
+========================================================================
+MAINTAINER
+========================================================================
+
+Atlas of Insight is developed and maintained by jp-rad.
