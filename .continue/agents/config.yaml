@@ -1,13 +1,123 @@
-name: Atlas of Insight Workspace Config
+name: fullstack-auto-dev
 version: 1.0.0
 schema: v1
+
 models:
-  - name: Qwen 2.5 3B (Ollama)
+  # 1. 要件定義・アーキテクチャ設計・影響範囲調査用
+  - name: GPT-OSS 20B (Architect / Planner)
     provider: ollama
-    model: qwen2.5:3b
-    apiBase: http://ollama:11434
+    model: gpt-oss:20b
+    roles:
+      - chat
+    defaultCompletionOptions:
+      contextLength: 32768
+      temperature: 0.2
+
+  # 2. 機能実装・リファクタリング・テスト実行の自律エージェント
+  - name: Devstral Small 2 (Auto-Dev Agent)
+    provider: ollama
+    model: devstral-small-2
     roles:
       - chat
       - edit
       - apply
+    defaultCompletionOptions:
+      contextLength: 32768
+      temperature: 0.1
+
+  # 3. 高速Tab補完用
+  - name: Qwen 2.5 Coder 7B (Autocomplete)
+    provider: ollama
+    model: qwen2.5-coder:7b
+    roles:
       - autocomplete
+      - apply
+    autocompleteOptions:
+      debounceDelay: 250
+      maxPromptTokens: 2048
+
+  # 4. 履歴要約用
+  - name: Qwen 2.5 3B (Summarize)
+    provider: ollama
+    model: qwen2.5:3b
+    roles:
+      - summarize
+
+  # 5. プロジェクト全体検索（@codebase）用ベクトル埋め込みモデル
+  - name: Nomic Embed
+    provider: ollama
+    model: nomic-embed-text
+    roles:
+      - embed
+
+context:
+  - provider: codebase
+  - provider: tree
+  - provider: file
+  - provider: code
+  - provider: diff
+  - provider: terminal
+  - provider: problems
+
+rules:
+  - 回答や解説は日本語で簡潔に行ってください。
+  - 変更や新規作成を行う前に、既存のディレクトリ構成・命名規則・エラーハンドリング方針・使用ライブラリを必ず踏襲してください。
+  - リファクタリング時は既存の外部インターフェースや挙動を壊さないでください。
+  - 機能追加時は、必要なファイルの作成だけでなく、エントリポイント・ルーティング・型定義・関連モジュールへの組み込みまで完結させてください。
+  - 1ステップ作業するごとに、ターミナルでテスト・型チェック・リンター・ビルドを実行し、エラーがゼロになるまで自己修正してください。
+
+prompts:
+  # ==========================================
+  # 1. 新規機能追加ワークフロー
+  # ==========================================
+  - name: plan-feature
+    description: 新機能の設計・実装計画を作成（コード変更なし）
+    prompt: |
+      @tree と @codebase を参照し、以下の新機能を追加するための詳細設計と実装計画をMarkdown形式で作成してください（まだファイルは編集しないでください）。
+      1. 既存アーキテクチャとの整合性と利用する既存モジュール
+      2. 新規作成するファイルと変更が必要な既存ファイルの一覧
+      3. データ構造・型定義・APIインターフェース案
+      4. 段階的な実装ステップ（Step 1, Step 2...）と各ステップの検証方法
+      追加したい機能: {{{ input }}}
+
+  - name: exec-feature
+    description: 計画に沿って新機能を自律実装・テスト検証
+    prompt: |
+      以下の指示（または直前の実装計画の該当ステップ）に従って機能を実装してください。
+      【厳守事項】
+      - 既存のコードスタイル・命名規則・アーキテクチャに厳密に従うこと。
+      - 新規ファイル作成と既存ファイルへの統合（import、ルーティング、設定追加など）を漏れなく行うこと。
+      - 実装した機能に対するユニットテストも作成すること。
+      - ターミナルでテスト・型チェック・ビルドを実行し、エラーが出た場合はすべて解消するまで自律修正すること。
+      対象タスク: {{{ input }}}
+
+  # ==========================================
+  # 2. プロジェクト全体リファクタリングワークフロー
+  # ==========================================
+  - name: plan-refactor
+    description: プロジェクト全体を分析し、安全なリファクタリング計画を作成
+    prompt: |
+      @tree と @codebase を参照し、プロジェクト全体の構造とコード品質を分析してリファクタリング計画をMarkdown形式で出力してください（まだファイルは編集しないでください）。
+      1. 現状の主な課題（密結合、重複ロジック、肥大化ファイル、型安全性など）
+      2. 理想的なディレクトリ構成・モジュール分割案
+      3. 破壊的変更を防ぐ段階的ステップ（影響範囲が小さい順に Step 1, Step 2... と分割）
+      4. 各ステップ完了時の検証方法
+      重点項目: {{{ input }}}
+
+  - name: exec-refactor
+    description: 計画に沿ってリファクタリングを自律実行・テスト検証
+    prompt: |
+      以下の指示（または直前の計画の該当ステップ）に従ってリファクタリングを実行してください。
+      【厳守事項】
+      - ファイル移動・リネーム・シグネチャ変更時はプロジェクト内の全参照元を更新すること。
+      - 変更後、ターミナルでテスト・型チェック・リンターを実行し、エラーがなくなるまで自己修正すること。
+      対象タスク: {{{ input }}}
+
+  # ==========================================
+  # 3. 共通ユーティリティ
+  # ==========================================
+  - name: fix-errors
+    description: エディタやターミナルのエラーを自律修正
+    prompt: |
+      @problems と @terminal のエラー内容を確認し、原因を特定して関連ファイルを修正してください。
+      修正後、再度ビルドやテストを実行してエラーが解消されたか検証してください。

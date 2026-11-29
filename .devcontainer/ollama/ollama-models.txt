@@ -5,3 +5,4 @@ gpt-oss:20b
 devstral-small-2
 qwen2.5-coder:7b
 qwen2.5:3b
+nomic-embed-text
