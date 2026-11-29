@@ -16,9 +16,6 @@ services:
       - ..:/home/vscode/dev/code:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
       - ./dev/.continue:/home/vscode/dev/.continue:cached
-    environment:
-      - OLLAMA_HOST=http://docker.internal
-      - OLLAMA_BASE_URL=http://docker.internal
     extra_hosts:
       - "host.docker.internal:host-gateway"
     tty: true
@@ -38,10 +35,15 @@ services:
     ports:
       - "3000:8080"
     environment:
-      - OLLAMA_BASE_URL=http://docker.internal
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
       - WEBUI_AUTH=false
+      - VECTOR_DB=qdrant
+      - QDRANT_URI=http://qdrant:6333
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    depends_on:
+      qdrant:
+        condition: service_started
 
 volumes:
   qdrant:

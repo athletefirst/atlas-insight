@@ -59,14 +59,11 @@
 				"tamasfe.even-better-toml",
 				"ms-python.black-formatter",
 				"ms-python.debugpy",
-				// "/home/vscode/kotlin-lsp.vsix", // Downloaded by the Dockerfile
 				"fwcd.kotlin",
 				"ms-toolsai.jupyter",
 				"continue.continue",
 				"bierner.markdown-mermaid",
-				// "yzhang.markdown-all-in-one",
-				// "DavidAnson.vscode-markdownlint",
-				// "GitHub.vscode-pull-request-github"
+				"Continue.continue"
 			]
 		}
 	},

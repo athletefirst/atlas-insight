@@ -1,8 +1,5 @@
 # Ollama models to include during build
 # Specify one model per line (explicitly include a tag rather than omitting it as :latest)
 
-gpt-oss:20b
-devstral-small-2
-qwen2.5-coder:7b
-qwen2.5:3b
+qwen2.5:0.5b
 nomic-embed-text
