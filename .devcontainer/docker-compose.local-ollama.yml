@@ -16,27 +16,13 @@ services:
       - ..:/home/vscode/dev/code:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
       - ./dev/.continue:/home/vscode/dev/.continue:cached
+    environment:
+      - OLLAMA_HOST=http://docker.internal
+      - OLLAMA_BASE_URL=http://docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     tty: true
     command: bash
-
-  ollama:
-    build:
-      context: "."
-      dockerfile: ./ollama/Dockerfile
-      args:
-        MODELS_FILE: ollama-models.txt
-    container_name: ollama
-    ports:
-      - "11434:11434"
-    mem_limit: 20g
-    memswap_limit: 20g
-    environment:
-      - OLLAMA_NUM_THREADS=4
-      - OLLAMA_KEEP_ALIVE=30m
-      - OLLAMA_MAX_LOADED_MODELS=1
-      - OLLAMA_NUM_PARALLEL=2
-    volumes:
-      - ollama:/root/.ollama
 
   qdrant:
     image: qdrant/qdrant
@@ -52,12 +38,10 @@ services:
     ports:
       - "3000:8080"
     environment:
-      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_BASE_URL=http://docker.internal
       - WEBUI_AUTH=false
-    depends_on:
-      ollama:
-        condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
 volumes:
-  ollama:
   qdrant:
