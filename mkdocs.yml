@@ -17,6 +17,7 @@ nav:
   - Principles:
       - Design Principles: principles/DesignPrinciples.md
       - Naming Convention: principles/NamingConvention.md
+      - Cline Rules: principles/clinerules.md
 
   - Patterns:
       - State Machine: patterns/StateMachinePattern.md
