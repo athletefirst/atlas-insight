@@ -6,7 +6,6 @@ models:
   # 1. 要件定義・アーキテクチャ設計・影響範囲調査用
   - name: GPT-OSS 20B (Architect / Planner)
     provider: ollama
-    apiBase: http://localhost:11434
     model: gpt-oss:20b
     roles:
       - chat
@@ -17,7 +16,6 @@ models:
   # 2. 機能実装・リファクタリング・テスト実行の自律エージェント
   - name: Devstral Small 2 (Auto-Dev Agent)
     provider: ollama
-    apiBase: http://localhost:11434
     model: devstral-small-2
     roles:
       - chat
@@ -30,7 +28,6 @@ models:
   # 3. 高速Tab補完用
   - name: Qwen 2.5 Coder 7B (Autocomplete)
     provider: ollama
-    apiBase: http://localhost:11434
     model: qwen2.5-coder:7b
     roles:
       - autocomplete
@@ -42,15 +39,17 @@ models:
   # 4. 履歴要約用
   - name: Qwen 2.5 3B (Summarize)
     provider: ollama
-    apiBase: http://localhost:11434
     model: qwen2.5:3b
     roles:
       - summarize
+      - chat
+      - edit
+      - autocomplete
+      - apply
 
   # 5. プロジェクト全体検索（@codebase）用ベクトル埋め込みモデル
   - name: Nomic Embed
     provider: ollama
-    apiBase: http://localhost:11434
     model: nomic-embed-text
     roles:
       - embed
