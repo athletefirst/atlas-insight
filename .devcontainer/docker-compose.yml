@@ -15,6 +15,7 @@ services:
     volumes:
       - ..:/home/vscode/dev/code:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
+      - ./dev/.continue:/home/vscode/dev/.continue:cached
     tty: true
     command: bash
 

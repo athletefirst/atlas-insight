@@ -1,0 +1,13 @@
+name: Atlas of Insight Workspace Config
+version: 1.0.0
+schema: v1
+models:
+  - name: Qwen 2.5 3B (Ollama)
+    provider: ollama
+    model: qwen2.5:3b
+    apiBase: http://ollama:11434
+    roles:
+      - chat
+      - edit
+      - apply
+      - autocomplete
