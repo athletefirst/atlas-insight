@@ -44,33 +44,19 @@
             "problemMatcher": []
         },
         {
-            "label": "build docslib-fat",
+            "label": "Print Ollama Pull Commands (Current File)",
             "type": "shell",
-            "command": "./gradlew",
+            "command": "python3",
             "args": [
-                ":docslib:fat"
+                "${workspaceFolder}/code/.devcontainer/dev/extract_ollama_pulls.py",
+                "${file}"
             ],
-            "options": {
-                "cwd": "${workspaceFolder}/code" // Set the working directory to 'code' folder
-            },
-            "problemMatcher": []
-        },
-        {
-            "label": "gradlew clean build",
-            "type": "shell",
-            "command": "./gradlew",
-            "args": [
-                "clean",
-                "build"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}/code" // Set the working directory to 'code' folder
-            },
             "problemMatcher": [],
-            "group": {
-                "kind": "build",
-                "isDefault": true
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": false
             }
-        }
+        },
     ]
 }

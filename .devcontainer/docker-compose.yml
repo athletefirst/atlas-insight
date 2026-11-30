@@ -54,8 +54,12 @@ services:
     environment:
       - OLLAMA_BASE_URL=http://ollama:11434
       - WEBUI_AUTH=false
+      - VECTOR_DB=qdrant
+      - QDRANT_URI=http://qdrant:6333
     depends_on:
       ollama:
+        condition: service_started
+      qdrant:
         condition: service_started
 
 volumes:

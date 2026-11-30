@@ -5,7 +5,8 @@
 	// Update the 'dockerComposeFile' list if you have more compose files or use different names.
 	// The .devcontainer/docker-compose.yml file contains any overrides you need/want to make.
 	"dockerComposeFile": [
-		"docker-compose.yml"
+		// "docker-compose.yml"
+		"docker-compose.local-ollama.yml"
 	],
 	// Adding the forward port for VS Code IDE.
 	// "forwardPorts": [
@@ -58,14 +59,12 @@
 				"tamasfe.even-better-toml",
 				"ms-python.black-formatter",
 				"ms-python.debugpy",
-				// "/home/vscode/kotlin-lsp.vsix", // Downloaded by the Dockerfile
 				"fwcd.kotlin",
 				"ms-toolsai.jupyter",
 				"continue.continue",
 				"bierner.markdown-mermaid",
-				// "yzhang.markdown-all-in-one",
-				// "DavidAnson.vscode-markdownlint",
-				// "GitHub.vscode-pull-request-github"
+				"Continue.continue",
+				"saoudrizwan.claude-dev"
 			]
 		}
 	},

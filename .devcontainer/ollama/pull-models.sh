@@ -4,7 +4,7 @@
 # Usage: pull-models.sh [path/to/models-file]
 set -eu
 
-MODELS_FILE="${1:-/tmp/ollama-models.txt}"
+MODELS_FILE="${1:-/etc/ollama/ollama-models.txt}"
 
 if [ ! -f "$MODELS_FILE" ]; then
   echo "Models file not found: $MODELS_FILE" >&2
