@@ -5,19 +5,11 @@ services:
       context: "."
       dockerfile: ./dev/Dockerfile
       args:
-        # Update 'VARIANT' to pick a Python version: 3, 3.10, 3.11, 3.12
-        # Available image variants: https://github.com/microsoft/vscode-dev-containers/blob/main/containers/python-3/README.md
         VARIANT: "3"
-        # Download Kotlin LSP for VS Code
-        # Available versions: https://github.com/Kotlin/kotlin-lsp/releases
-        DOWNLOAD_KOTLIN_LSP: "true"
-        KOTLIN_LSP_VERSION: "0.253.10629"
     volumes:
       - ..:/home/vscode/dev/code:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
       - ./dev/.continue:/home/vscode/dev/.continue:cached
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     tty: true
     command: bash
 
@@ -33,12 +25,37 @@ services:
     image: ghcr.io/open-webui/open-webui:main
     container_name: open-webui
     ports:
-      - "3000:8080"
+      - "3080:8080"
     environment:
       - OLLAMA_BASE_URL=http://host.docker.internal:11434
       - WEBUI_AUTH=false
       - VECTOR_DB=qdrant
       - QDRANT_URI=http://qdrant:6333
+      - RAG_EMBEDDING_ENGINE=ollama
+      - RAG_EMBEDDING_MODEL=bge-m3
+      - RAG_OLLAMA_BASE_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      qdrant:
+        condition: service_started
+
+  mcp-qdrant:
+    image: python:3.12-slim
+    container_name: mcp-qdrant
+    working_dir: /app
+    volumes:
+      - ./mcp-qdrant:/app
+    command: >
+      sh -c "pip install --no-cache-dir fastmcp qdrant-client httpx &&
+             python server.py"
+    ports:
+      - "8000:8000"
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+      - COLLECTION_NAME=atlas_of_insight
+      - OLLAMA_URL=http://host.docker.internal:11434
+      - EMBEDDING_MODEL=bge-m3
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
