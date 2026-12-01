@@ -269,7 +269,7 @@ Cline の初回画面で **「Bring my own API key」** を選択し、歯車ア
 
 * **API Provider**: `Ollama`
 * **Base URL**:
-  * Dev Container 内で開いている場合: `http://mcp-qdrant:8000` ではなく **`http://docker.internal`**
+  * Dev Container 内で開いている場合: **`http://host.docker.internal:11434`**
   * Windows ホスト側で開いている場合: **`http://localhost:11434`**
 * **Plan Mode（設計・RAG調査・ADR作成）**: `gpt-oss:20b`（Context Window: `16384`）
 * **Act Mode（Kotlin実装・UI作成・テスト修正）**: `qwen2.5-coder:7b`（Context Window: `8192`）

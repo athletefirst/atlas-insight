@@ -9,7 +9,9 @@ services:
     volumes:
       - ..:/home/vscode/dev/code:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
-      - ./dev/.continue:/home/vscode/dev/.continue:cached
+      # - ./dev/.continue:/home/vscode/dev/.continue:cached
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     tty: true
     command: bash
 

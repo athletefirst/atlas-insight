@@ -1,311 +1,143 @@
-# Atlas of Insight
-## Overview
+# Atlas of Insight: Project Concept & System Vision
 
 ![Code License](https://img.shields.io/badge/code-Apache%202.0-blue)
 ![Knowledge License](https://img.shields.io/badge/knowledge-CC%20BY--SA%204.0-green)
 ![Docs](https://img.shields.io/badge/docs-MkDocs-blue)
-![Notebook](https://img.shields.io/badge/notebook-Kotlin-orange)
-![ADR](https://img.shields.io/badge/ADR-Decision%20Records-purple)
+![Status](https://img.shields.io/badge/status-template-lightgrey)
 
-*From evidence to insight, from insight to principles.*
+> *From evidence to insight, from insight to principles — and into working code.*
 
-**Where observations become insights, insights become decisions, and decisions become principles.**
+!!! info "📌 Role of This Document (Shared Starting Point for Humans & AI Agents)"
+    - **Purpose**: Defines the project-specific problem statement, target users, scope, and success criteria for the **Atlas of Insight** instance built in this repository.
+    - **Platform Protocol**: Follow `code/docs/operations/ai_development_pipeline.md` for environment topology, Qdrant MCP (`atlas_of_insight`) memory conventions, and GitHub Copilot / Cline collaboration rules.
+    - **Agent Directive**: GitHub Copilot and Cline must check alignment with the goals, constraints, and success criteria defined here before making design, experiment, or implementation decisions.
+    - **Working Language**: Feel free to fill out this template and converse with your AI agents in whichever language your team prefers.
 
-Atlas of Insight is a living atlas of observations, experiments, architectural decisions, domain knowledge, and evolving design principles.
+---
 
-It combines executable notebooks, Architecture Decision Records (ADRs), documentation, and local LLM-powered knowledge tools into a unified knowledge system.
+## 0. First Prompts to Ask Your AI Agent (Template Starter)
 
-Rather than treating AI as a source of truth, Atlas of Insight uses local LLMs as collaborative tools for exploration, organization, validation, and continuous refinement of knowledge grounded in evidence and experience.
+Since this repository is a template, start by asking your agent to review the draft template, challenge assumptions, and help shape the **Atlas of Insight** inquiry-handling concept before writing code:
 
-## Vision
-
-Knowledge should not remain as isolated observations, temporary notes, or forgotten decisions.
-
-Atlas of Insight exists to transform:
-
+### Starter Prompt 1: Initial Concept Sparring (Inquiry Handling Example)
 ```text
-Observation
-    ↓
-Experiment
-    ↓
-Evidence
-    ↓
-Insight
-    ↓
-Decision (ADR)
-    ↓
-Principle
-    ↓
-Reusable Knowledge
+Read code/README.md, code/docs/index.md, and code/docs/operations/ai_development_pipeline.md.
+Act as a collaborative sparring partner to help me shape this Atlas of Insight inquiry-handling assistant for customer support:
+
+1. Ask clarifying questions about inquiry channels, ticket types, SLA targets, escalation rules, and sensitive data (PII).
+2. Point out gaps, edge cases, or unvalidated assumptions in the draft concept.
+3. Propose concrete options and trade-offs (e.g., retrieval strategy, confidence thresholds, human-in-the-loop review) without locking in premature decisions.
+4. Recommend what hypotheses we should test first in code/docs/notebooks/poc_feasibility.ipynb before writing application code.
+
 ```
 
-into a durable and reusable knowledge system.
-
-## Philosophy
-
-### Evidence Before Opinion
-
-Insights should emerge from observations, measurements, experiments, and accumulated experience whenever possible.
-
-### Insight Before Rules
-
-Rules, conventions, and design patterns should evolve from validated insights rather than assumptions.
-
-### Decisions Deserve Context
-
-Architectural decisions are valuable only when their rationale, alternatives, evidence, and consequences are preserved.
-
-### Knowledge Evolves
-
-Principles are not immutable truths.
-
-They grow through experimentation, reflection, feedback, and accumulated experience.
-
-### Human + AI Collaboration
-
-Atlas of Insight is designed for both human understanding and AI-assisted knowledge discovery.
-
-Knowledge should be:
-
-- Discoverable
-- Traceable
-- Explainable
-- Reproducible
-- Reusable
-
-## Local AI Ecosystem
-
-Atlas of Insight integrates with a local-first AI environment.
-
-### AI Components
-
-- Ollama
-- Open WebUI
-- Qdrant
-- Continue
-- Kotlin Notebook
-- MkDocs Material
-
-### Purpose
-
-The local AI ecosystem enables:
-
-- Knowledge exploration
-- Knowledge retrieval (RAG)
-- Architecture review
-- Documentation discovery
-- ADR analysis
-- Principle refinement
-- Experiment review
-
-while keeping all knowledge and reasoning under local control.
-
-## Repository Structure
+### Starter Prompt 2: Turning Brainstorming into Structured Layers
 
 ```text
-atlas-of-insight/
+Based on our discussion so far, help me populate code/docs/index.md for Atlas of Insight and suggest:
+1. Key domain terms to define in code/docs/glossary/ (e.g., ticket, triage, escalation, SLA, grounded response).
+2. Candidate design principles or non-functional requirements for code/docs/principles/.
+3. Which architectural choices warrant an ADR in code/docs/adr/.
 
-├ .devcontainer/
-│   └ devcontainer.json
-├ .vscode/
-│   ├ settings.json
-│   ├ tasks.json
-│   ├ launch.json
-│   └ extensions.json
-├ docs/
-│   ├ index.md
-│   │
-│   ├ principles/
-│   │   ├ DesignPrinciples.md
-│   │   ├ NamingConvention.md
-│   │   └ ArchitecturePrinciples.md
-│   │
-│   ├ patterns/
-│   │   ├ ResponsibilityDrivenDesign.md
-│   │   └ StateMachinePattern.md
-│   │
-│   ├ glossary/
-│   │   ├ Vocabulary.md
-│   │   └ UbiquitousLanguage.md
-│   │
-│   ├ adr/
-│   │   ├ ADR-0001-use-exiting.md
-│   │   ├ ADR-0002-domain-first.md
-│   │   └ ADR-0003-example.md
-│   │
-│   └ notebooks/
-│       ├ IdleDetection.ipynb
-│       ├ SensorAnalysis.ipynb
-│       ├ StrokeDetection.ipynb
-│       └ StateMachineExperiment.ipynb
-├ scripts/
-│
-├ docker-compose.yml
-├ mkdocs.yml
-├ requirements.txt
-│
-├ README.md
-├ NOTICE
-├ LICENSE
-└ LICENSE-docs
 ```
 
+---
 
-## Knowledge Layers
+## 1. Background & Problem Statement (Observation / Problem)
 
-### Principles
+### 1.1 Current Observations & Pain Points (Why)
 
-Long-lived design philosophies and architectural beliefs.
+* *[Example: Support policies, refund rules, and product FAQs change frequently, creating a risk of citing outdated procedures during inquiry handling.]*
+* *[Example: Looking up relevant past tickets, policy clauses, and troubleshooting steps for complex or ambiguous inquiries takes too long and relies on tribal knowledge.]*
 
-Examples:
+### 1.2 Target Users & Scenarios (Who & When)
 
-- Domain First
-- Responsibility First
-- Explicit Boundaries
-- Evidence Driven Design
+* **Primary Users**: *[Example: Customer support agents, tier-1/tier-2 inquiry specialists, operations leads]*
+* **Usage Scenarios**: *[Example: Triaging incoming inquiries, drafting grounded responses with policy citations, or deciding when to escalate to a human specialist]*
 
+---
 
-### ADRs
+## 2. Project Goals & Success Criteria (Vision & Success Criteria)
 
-Architecture Decision Records preserve important decisions and the reasoning behind them.
+### 2.1 Target State (What)
 
-Each ADR should include:
+* *[Example: Build a local-first Atlas of Insight inquiry-handling assistant using Qdrant and Ollama that retrieves up-to-date support policies, surfaces similar past cases or relevant help articles, drafts grounded responses, and flags uncertain cases for human escalation.]*
 
-- Context
-- Evidence
-- Decision
-- Alternatives
-- Consequences
+### 2.2 Success Criteria & Verification Metrics (Measured as Evidence)
 
+Define quantitative or qualitative targets to evaluate in Phase 0 (`code/docs/notebooks/`) and automated tests:
 
-### Patterns
+| Aspect | Target / Acceptance Threshold | Verification Method |
+| --- | --- | --- |
+| **Policy Retrieval Accuracy** | Retrieve only currently effective policies (`status: active`) by default and avoid citing superseded rules | Jupyter PoC / `pytest` |
+| **Reference & FAQ Relevance** | Surface relevant support articles, troubleshooting guides, or past cases within Top-K results for ambiguous inquiries | Jupyter PoC (ranking evaluation) |
+| **Escalation & Tool Selection** | Route inquiries to the right retrieval tools and trigger escalation when confidence is low or policy rules require it | Jupyter PoC / integration tests |
+| **Response Latency** | Complete retrieval and draft/triage generation per inquiry within the target SLA budget | Execution latency logs |
 
-Reusable approaches that emerge from successful implementations and repeated observations.
+---
 
-Examples:
+## 3. System Scope & Core Features (Scope)
 
-- State Machine Modeling
-- Responsibility Driven Design
-- Domain Modeling Patterns
+### 3.1 In Scope (Feature Units)
 
+Define feature units that Cline can break down into detailed designs (`code/docs/details/`) and implement in `code/src/`:
 
-### Glossary
-
-A shared and evolving vocabulary.
-
-The glossary establishes a common language for humans and AI systems.
-
-
-### Notebooks
-
-Executable knowledge artifacts.
-
-Examples:
-
-- Sensor analysis
-- Threshold calibration
-- Statistical evaluation
-- State machine validation
-- Algorithm comparison
-- Experimental studies
-
-Notebooks serve as the evidence layer of the repository.
+1. **`ingest` (Knowledge Ingestion & Indexing)**
+* Index versioned support policies and rules (`code/docs/knowledge/policies/`) with effective date and status metadata
+* Index FAQs, runbooks, or historical inquiry references (`code/docs/knowledge/catalog/`) with clean metadata
 
 
-## Intended Workflow
+2. **`retrieval_tools` (Domain Retrieval Tools)**
+* Policy lookup tool supporting active-status filtering and point-in-time historical queries
+* Reference / FAQ / similar-case search tool returning Top-K ranked candidates
 
-```text
-Question
-    ↓
-Observation
-    ↓
-Investigation
-    ↓
-Notebook
-    ↓
-Evidence
-    ↓
-Insight
-    ↓
-ADR
-    ↓
-Principle
-    ↓
-Knowledge Atlas
+
+3. **`triage_and_draft_agent` (Inquiry Triage, Drafting & Escalation)**
+* Tool-calling workflow (e.g., via Ollama `qwen2.5:7b`) that gathers evidence, drafts a grounded response or triage summary, and indicates escalation need
+
+
+4. **`interface` (User Interface / Integration)**
+* *[Example: CLI tool, HTTP API endpoint, or Open WebUI / support-desk integration]*
+
+
+
+### 3.2 Out of Scope (Non-Goals)
+
+* *[Example: Sending sensitive customer data or PII to external cloud LLM APIs (keep inference and vector storage local)]*
+* *[Example: Autonomous external actions such as issuing refunds, modifying accounts, or sending unreviewed replies to customers without human approval]*
+
+---
+
+## 4. Draft Architecture & Data Flow
+
+```mermaid
+flowchart LR
+    Inquiry["Incoming Inquiry<br/>(Question / Ambiguous Request)"] --> Agent["Inquiry Triage & Draft Agent<br/>(Ollama: qwen2.5:7b)"]
+    Agent -- "Tool Calling" --> ToolPolicy["Policy Lookup Tool<br/>(Effective Date / Status Filter)"]
+    Agent -- "Tool Calling" --> ToolRef["FAQ / Case Retrieval Tool<br/>(Top-K Similarity Search)"]
+    ToolPolicy --> Qdrant[("Qdrant<br/>(bge-m3: 1024-dim)")]
+    ToolRef --> Qdrant
+    Qdrant --> Agent
+    Agent --> Output["Grounded Draft / Triage / Escalation Flag"]
+
 ```
 
-Over time, isolated findings become reusable knowledge, and reusable knowledge becomes shared understanding.
+---
 
+## 5. Technical Hypotheses & Verification Plan (Phase 0: Jupyter PoC)
 
-## Technology Stack
+List hypotheses to validate in `code/docs/notebooks/poc_feasibility.ipynb` before locking in ADRs and design principles:
 
-### Development
+* [ ] **Hypothesis 1**: Does `bge-m3` embedding retrieval return relevant FAQs, runbooks, or past inquiry references within Top-K for phrased or ambiguous customer questions?
+* [ ] **Hypothesis 2**: Can `qwen2.5:7b` reliably distinguish policy/rule checks from FAQ/reference lookups and invoke the appropriate tools?
+* [ ] **Hypothesis 3**: Do Qdrant payload filters (`status == "active"` and `effective_from` / `effective_to` ranges) enforce policy version accuracy as expected?
 
-- VS Code
-- Git
-- Continue
-- Jupyter Extension
-- Markdown
+---
 
-### Documentation
+## 6. Navigation
 
-- MkDocs Material
-
-### Experimentation
-
-- Kotlin Notebook
-- Jupyter
-
-### AI
-
-- Ollama
-- Open WebUI
-- Qdrant
-
-
-## Licensing
-
-Atlas of Insight adoptsense 2.0.
-
-Examples:
-
-- Source code
-- Scripts
-- Templates
-- Docker assets
-- Automation
-- Dev Containers
-- VS Code configurations
-
-See:
-
-- LICENSE
-- https://www.apache.org/licenses/LICENSE-2.0
-
-
-### Knowledge Assets
-
-Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
-
-Examples:
-
-- README.md
-- Documentation
-- ADRs
-- Design Principles
-- Patterns
-- Glossaries
-- Notebooks
-- Research Notes
-- Knowledge Artifacts
-
-See:
-
-- LICENSE-docs
-- https://creativecommons.org/licenses/by-sa/4.0/
-- https://creativecommons.org/licenses/by-sa/4.0/legalcode
-
-
-## Maintainer
-
-Developed and maintained by **jp-rad**.
+* **Setup & Health-Check Checklist**: `code/docs/operations/setup_checklist.md`
+* **AI Development Pipeline & Protocol**: `code/docs/operations/ai_development_pipeline.md`
+* **Design Principles & Non-Functional Requirements**: `code/docs/principles/`
+* **Architecture Decision Records**: `code/docs/adr/`
+* **Experiments & Evidence Notebooks**: `code/docs/notebooks/`

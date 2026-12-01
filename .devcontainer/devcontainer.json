@@ -61,9 +61,7 @@
 				"ms-python.debugpy",
 				"fwcd.kotlin",
 				"ms-toolsai.jupyter",
-				"continue.continue",
 				"bierner.markdown-mermaid",
-				"Continue.continue",
 				"saoudrizwan.claude-dev"
 			]
 		}
