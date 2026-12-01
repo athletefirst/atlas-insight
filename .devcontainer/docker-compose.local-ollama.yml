@@ -9,7 +9,8 @@ services:
     volumes:
       - ..:/home/vscode/dev/code:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
-      # - ./dev/.continue:/home/vscode/dev/.continue:cached
+      - ./dev/rules/.clinerules:/home/vscode/dev/.clinerules:cached
+      - ./dev/rules/copilot-instructions.md:/home/vscode/dev/.github/copilot-instructions.md:cached
     extra_hosts:
       - "host.docker.internal:host-gateway"
     tty: true
