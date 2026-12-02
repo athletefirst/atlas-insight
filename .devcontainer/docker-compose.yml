@@ -13,7 +13,7 @@ services:
         DOWNLOAD_KOTLIN_LSP: "true"
         KOTLIN_LSP_VERSION: "0.253.10629"
     volumes:
-      - ..:/home/vscode/dev/code:cached
+      - ..:/home/vscode/dev/atlas:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
       - ./dev/.continue:/home/vscode/dev/.continue:cached
     tty: true

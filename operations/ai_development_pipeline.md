@@ -213,7 +213,7 @@ services:
     ports:
       - "8088:8088"   # MkDocs live preview
     volumes:
-      - ..:/home/vscode/dev/code:cached
+      - ..:/home/vscode/dev/atlas:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
     extra_hosts:
       - "host.docker.internal:host-gateway"

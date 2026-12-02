@@ -205,7 +205,7 @@ services:
       args:
         VARIANT: "3"
     volumes:
-      - ..:/home/vscode/dev/code:cached
+      - ..:/home/vscode/dev/atlas:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
       - ./dev/.continue:/home/vscode/dev/.continue:cached
     extra_hosts:

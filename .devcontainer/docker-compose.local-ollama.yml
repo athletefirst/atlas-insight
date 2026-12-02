@@ -7,7 +7,7 @@ services:
       args:
         VARIANT: "3"
     volumes:
-      - ..:/home/vscode/dev/code:cached
+      - ..:/home/vscode/dev/atlas:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
       - ./dev/rules/.clinerules:/home/vscode/dev/.clinerules:cached
       - ./dev/rules/copilot-instructions.md:/home/vscode/dev/.github/copilot-instructions.md:cached

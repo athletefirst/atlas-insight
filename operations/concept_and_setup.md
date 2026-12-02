@@ -133,7 +133,7 @@ services:
       args:
         VARIANT: "3"
     volumes:
-      - ..:/home/vscode/dev/code:cached
+      - ..:/home/vscode/dev/atlas:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
     extra_hosts:
       - "host.docker.internal:host-gateway"

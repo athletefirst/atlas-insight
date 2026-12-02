@@ -16,7 +16,7 @@
                 "requirements.txt"
             ],
             "options": {
-                "cwd": "${workspaceFolder}/code/docs-book" // Set the working directory to 'docs-book' folder
+                "cwd": "${workspaceFolder}/atlas/docs-book" // Set the working directory to 'docs-book' folder
             },
             "problemMatcher": []
         },
@@ -29,7 +29,7 @@
                 "."
             ],
             "options": {
-                "cwd": "${workspaceFolder}/code/docs-book" // Set the working directory to 'docs-book' folder
+                "cwd": "${workspaceFolder}/atlas/docs-book" // Set the working directory to 'docs-book' folder
             },
             "problemMatcher": []
         },
@@ -38,7 +38,7 @@
             "type": "shell",
             "command": "mkdocs serve -a 0.0.0.0:8000",
             "options": {
-                "cwd": "${workspaceFolder}/code"
+                "cwd": "${workspaceFolder}/atlas"
             },
             "isBackground": true,
             "problemMatcher": []
@@ -48,7 +48,7 @@
             "type": "shell",
             "command": "python3",
             "args": [
-                "${workspaceFolder}/code/.devcontainer/dev/extract_ollama_pulls.py",
+                "${workspaceFolder}/atlas/.devcontainer/dev/extract_ollama_pulls.py",
                 "${file}"
             ],
             "problemMatcher": [],

@@ -69,7 +69,7 @@
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [9000],
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "pip3 --disable-pip-version-check --no-cache-dir install --upgrade -r ./code/requirements.txt",
+	"postCreateCommand": "pip3 --disable-pip-version-check --no-cache-dir install --upgrade -r ./atlas/requirements.txt",
 	// Comment out to connect as root instead.
 	"remoteUser": "vscode"
 }

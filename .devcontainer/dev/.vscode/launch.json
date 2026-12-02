@@ -9,7 +9,7 @@
             "name": "debug - main.py",
             "type": "debugpy",
             "request": "launch",
-            "cwd": "${workspaceFolder}/code/src",
+            "cwd": "${workspaceFolder}/atlas/src",
             "program": "main.py",
             "console": "integratedTerminal"
         },
