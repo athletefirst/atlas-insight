@@ -9,7 +9,7 @@
 
 !!! info "📌 Role of This Document (Shared Starting Point for Humans & AI Agents)"
     - **Purpose**: Defines the project-specific problem statement, target users, scope, and success criteria for the **Atlas of Insight** instance built in this repository.
-    - **Platform Protocol**: Follow `code/docs/operations/ai_development_pipeline.md` for environment topology, Qdrant MCP (`atlas_of_insight`) memory conventions, and GitHub Copilot / Cline collaboration rules.
+    - **Platform Protocol**: Follow `code/operations/ai_development_pipeline.md` for environment topology, Qdrant MCP (`atlas_of_insight`) memory conventions, and GitHub Copilot / Cline collaboration rules.
     - **Agent Directive**: GitHub Copilot and Cline must check alignment with the goals, constraints, and success criteria defined here before making design, experiment, or implementation decisions.
     - **Working Language**: Feel free to fill out this template and converse with your AI agents in whichever language your team prefers.
 
@@ -21,7 +21,7 @@ Since this repository is a template, start by asking your agent to review the dr
 
 ### Starter Prompt 1: Initial Concept Sparring (Inquiry Handling Example)
 ```text
-Read code/README.md, code/docs/index.md, and code/docs/operations/ai_development_pipeline.md.
+Read code/README.md, code/docs/index.md, and code/operations/ai_development_pipeline.md.
 Act as a collaborative sparring partner to help me shape this Atlas of Insight inquiry-handling assistant for customer support:
 
 1. Ask clarifying questions about inquiry channels, ticket types, SLA targets, escalation rules, and sensitive data (PII).
@@ -136,8 +136,8 @@ List hypotheses to validate in `code/docs/notebooks/poc_feasibility.ipynb` befor
 
 ## 6. Navigation
 
-* **Setup & Health-Check Checklist**: `code/docs/operations/setup_checklist.md`
-* **AI Development Pipeline & Protocol**: `code/docs/operations/ai_development_pipeline.md`
+* **Setup & Health-Check Checklist**: `code/operations/setup_checklist.md`
+* **AI Development Pipeline & Protocol**: `code/operations/ai_development_pipeline.md`
 * **Design Principles & Non-Functional Requirements**: `code/docs/principles/`
 * **Architecture Decision Records**: `code/docs/adr/`
 * **Experiments & Evidence Notebooks**: `code/docs/notebooks/`

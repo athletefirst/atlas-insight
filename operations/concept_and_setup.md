@@ -56,7 +56,7 @@ flowchart TB
 
 2.1 ディレクトリ構成
 
-ドキュメント・検証Notebook・RAGナレッジ元データはすべて docs/ 配下に集約し、プログラムコード（src/, tests/）と明確に分離します。
+基盤運用ガイドはリポジトリ直下の operations/ に置き、検証Notebook・RAGナレッジ元データなどのプロジェクト資料は docs/ 配下に集約して、プログラムコード（src/, tests/）と明確に分離します。
 text
 project-root/
 ├── .github/
@@ -70,8 +70,11 @@ project-root/
 │       └── mcp.json              # Copilot用 MCP接続設定（SSE）
 ├── mcp-qdrant/
 │   └── server.py                 # FastMCP + ホストOllama連携のQdrant MCPサーバー
-├── docs/                         # ドキュメント・検証・ナレッジ資産の集約フォルダ
+├── operations/                   # 基盤・AIワークフロー・セットアップガイド
+│   ├── ai_development_pipeline.md
 │   ├── concept_and_setup.md      # 本ドキュメント（人間＆エージェント兼用マスター構想書）
+│   └── setup_checklist.md
+├── docs/                         # ドキュメント・検証・ナレッジ資産の集約フォルダ
 │   ├── basic_design.md           # Copilotが出力する基本設計・非機能要件書
 │   ├── details/                  # Clineが出力する機能別詳細設計書
 │   ├── notebooks/                # Copilotとの構想段階で使う技術検証用Notebook
@@ -335,7 +338,7 @@ markdown
 
 ## 役割と制約
 あなたは本プロジェクトの「チーフアーキテクト」です。
-`@docs/concept_and_setup.md` のインフラ前提およびナレッジ設計（`docs/knowledge/laws/` の時間軸管理、`docs/knowledge/products/` の曖昧ランキング検索）に基づき、ユーザーの構想から**技術検証（PoC）、プロジェクト全体の基本設計、および非機能要件を高度に策定**してください。
+`@operations/concept_and_setup.md` のインフラ前提およびナレッジ設計（`docs/knowledge/laws/` の時間軸管理、`docs/knowledge/products/` の曖昧ランキング検索）に基づき、ユーザーの構想から**技術検証（PoC）、プロジェクト全体の基本設計、および非機能要件を高度に策定**してください。
 ※ 本番実装コード（`src/` 配下）や個別の詳細設計は後続のClineが担当するため、ここでは技術的実現性の検証とシステム全体の骨格・品質基準の定義に集中してください。
 
 ## 構想段階の技術検証（Jupyter PoC）ルール
@@ -371,7 +374,7 @@ markdown
 # Cline 指示書（テックリード＆実装エンジニア：機能別自動設計・自動実装）
 
 ## 技術・環境前提
-- `@docs/concept_and_setup.md` の接続先（Qdrant: `http://qdrant:6333`, Ollama: `http://docker.internal`）および `docs/knowledge/` のディレクトリ構成を厳守すること。
+- `@operations/concept_and_setup.md` の接続先（Qdrant: `http://qdrant:6333`, Ollama: `http://docker.internal`）および `docs/knowledge/` のディレクトリ構成を厳守すること。
 - Python 3.12 / `qdrant-client`（必ず `query_points()` を使用、`search()` 禁止） / `ollama` 公式SDKを使用（外部フレームワーク不使用）。
 
 ## フェーズ別・自動実行ワークフロー
@@ -396,7 +399,7 @@ Actモードでの実行が許可されたら、以下の手順を完了まで�
 Phase 0（構想・技術検証）：Copilot × Jupyter で実現可能性を検証する
 
 Copilotへの指示:
-「@docs/concept_and_setup.md を前提に、現在の環境（qdrant:6333 と host.docker.internal:11434 の bge-m3 / qwen2.5:7b）で、①法令の有効期間フィルタ検索、②商品マスタの曖昧ランキング検索、③OllamaのTool Calling が期待通りに動作するか検証したいです。docs/notebooks/poc_feasibility.ipynb を作成してください。」
+「@operations/concept_and_setup.md を前提に、現在の環境（qdrant:6333 と host.docker.internal:11434 の bge-m3 / qwen2.5:7b）で、①法令の有効期間フィルタ検索、②商品マスタの曖昧ランキング検索、③OllamaのTool Calling が期待通りに動作するか検証したいです。docs/notebooks/poc_feasibility.ipynb を作成してください。」
 （Notebookを実行して検証したら、結果をQdrantへ保存させます）
 「今のJupyter検証で得られた結果を 【PoC検証結果】 としてQdrant MCPに保存してください。」
 

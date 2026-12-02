@@ -13,7 +13,7 @@ Your responsibilities span **depth, feature-level detailed design, implementatio
 ## Workspace Path Convention (Dev Container)
 Inside the `dev` container (`/home/vscode/dev`), the repository root is mounted one level deeper under **`code/`**:
 - Project vision & scope: `code/docs/index.md`[cite: 5]
-- Platform & health-check docs: `code/docs/operations/ai_development_pipeline.md`, `code/docs/operations/setup_checklist.md`[cite: 3, 4]
+- Platform & health-check docs: `code/operations/ai_development_pipeline.md`, `code/operations/setup_checklist.md`[cite: 3, 4]
 - Upstream design artifacts: `code/docs/adr/`, `code/docs/principles/`, `code/docs/patterns/`, `code/docs/glossary/`, `code/docs/notebooks/`[cite: 3]
 - Feature detailed designs: `code/docs/details/`[cite: 3]
 - Domain knowledge fixtures/sources: `code/docs/knowledge/`[cite: 3]

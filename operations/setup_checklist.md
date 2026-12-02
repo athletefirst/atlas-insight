@@ -2,7 +2,7 @@
 
 !!! info "📌 Purpose of This Document"
     - **For Developers (Humans)**: Step-by-step setup and verification guide for bringing up the platform (Host Ollama + Docker Compose + VS Code Dev Container + Qdrant MCP + MkDocs) and confirming end-to-end connectivity.
-    - **For AI Agents (Cline)**: Automated health-check and diagnostic runbook aligned with `@docs/operations/ai_development_pipeline.md` for verifying service and MCP server readiness before development or when troubleshooting issues.
+    - **For AI Agents (Cline)**: Automated health-check and diagnostic runbook aligned with `@operations/ai_development_pipeline.md` for verifying service and MCP server readiness before development or when troubleshooting issues.
 
 ---
 
@@ -44,8 +44,8 @@ Confirm that all required files and directories are placed in their expected loc
 - [ ] **2-3. Documentation & Knowledge Layers (MkDocs)**
   - [ ] `mkdocs.yml` (site navigation, notebook rendering, and PDF export config)
   - [ ] `docs/index.md` (project-specific vision and goals)
-  - [ ] `docs/operations/ai_development_pipeline.md` (platform specification & workflow guide)
-  - [ ] `docs/operations/setup_checklist.md` (this checklist)
+  - [ ] `operations/ai_development_pipeline.md` (platform specification & workflow guide)
+  - [ ] `operations/setup_checklist.md` (this checklist)
   - [ ] `docs/knowledge/policies/` and `docs/knowledge/catalog/` directories exist
 
 ---
@@ -159,6 +159,6 @@ ENABLE_PDF_EXPORT=1 mkdocs build
 Once all checks pass, start the AI-driven workflow in sequence:
 
 1. **Draft the project vision**: Write your system goals, scope, constraints, and open questions in `docs/index.md` (brainstorming with your AI assistant is encouraged).
-2. **Phase 0 (Experiment & Evidence)**: Have Copilot (`Agent` mode) reference `@docs/index.md` and `@docs/operations/ai_development_pipeline.md`, run initial experiments in `docs/notebooks/poc_feasibility.ipynb`, and store findings under `[Evidence: ...]` in Qdrant MCP.
+2. **Phase 0 (Experiment & Evidence)**: Have Copilot (`Agent` mode) reference `@docs/index.md` and `@operations/ai_development_pipeline.md`, run initial experiments in `docs/notebooks/poc_feasibility.ipynb`, and store findings under `[Evidence: ...]` in Qdrant MCP.
 3. **Phase 1 (ADRs & Principles)**: Use Copilot to formulate architectural decisions and non-functional requirements, write them to `docs/adr/` and `docs/principles/`, and save each topic to Qdrant MCP.
 4. **Phases 2–3 (Detailed Design & Implementation)**: Switch to Cline (`Plan` mode first for feature-level detailed design in `docs/details/`, then `Act` mode for implementation and `pytest` verification).

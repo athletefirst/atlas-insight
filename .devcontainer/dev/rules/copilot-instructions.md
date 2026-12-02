@@ -16,7 +16,7 @@ Your responsibilities span **breadth, framing, experimentation, and foundational
 Inside the `dev` container (`/home/vscode/dev`), the repository root is mounted one level deeper under **`code/`**:
 - Repository entry point: `code/README.md`
 - Project concept & vision: `code/docs/index.md`
-- Platform & setup guides: `code/docs/operations/ai_development_pipeline.md`, `code/docs/operations/setup_checklist.md`
+- Platform & setup guides: `code/operations/ai_development_pipeline.md`, `code/operations/setup_checklist.md`
 - Knowledge layers: `code/docs/principles/`, `code/docs/patterns/`, `code/docs/glossary/`, `code/docs/adr/`, `code/docs/notebooks/`, `code/docs/details/`, `code/docs/knowledge/`
 - Application code & tests: `code/src/`, `code/tests/`, `code/scripts/`
 
@@ -33,8 +33,8 @@ Always use `code/...` paths when reading, creating, or referencing files inside 
 
 ## Naming & Repository Conventions
 - Use **lowercase `snake_case` (`_`)** for newly created directories and files under managed paths (for example, `code/docs/adr/adr_0004_escalation_policy.md`, `code/docs/principles/response_grounding.md`, `code/docs/notebooks/triage_eval.ipynb`).
-- Keep `code/docs/index.md` focused on the specific project's vision, scope, and success criteria; keep shared platform and workflow specs in `code/docs/operations/ai_development_pipeline.md` and `code/docs/operations/setup_checklist.md`.
-- When referencing services from inside the `dev` container, follow the endpoint rules in `code/docs/operations/ai_development_pipeline.md` (`http://host.docker.internal:11434` for Ollama, `http://qdrant:6333` for Qdrant, and `http://mcp-qdrant:8000/sse` for MCP).
+- Keep `code/docs/index.md` focused on the specific project's vision, scope, and success criteria; keep shared platform and workflow specs in `code/operations/ai_development_pipeline.md` and `code/operations/setup_checklist.md`.
+- When referencing services from inside the `dev` container, follow the endpoint rules in `code/operations/ai_development_pipeline.md` (`http://host.docker.internal:11434` for Ollama, `http://qdrant:6333` for Qdrant, and `http://mcp-qdrant:8000/sse` for MCP).
 
 ---
 

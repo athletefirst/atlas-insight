@@ -37,23 +37,48 @@ MyAndroidApp/                       # 親リポジトリ（VS Code / Android Stu
 
 ## 2. Windows ホスト側（Ollama）のセットアップ
 
-### 2.1. 環境変数の設定（Iris Xe 最適化 ＋ Docker接続許可）
-PowerShellで以下の環境変数を設定します。
+### 2.1. Iris XeでGPUを有効にする
+OllamaをWindowsホスト上で実行し、PowerShellでVulkanと統合GPUを有効にします。Iris XeがVulkanデバイスとして検出されても、Ollamaが既定で統合GPUを除外する場合があるため、`OLLAMA_IGPU_ENABLE` も設定します。
 
 ```powershell
-# Intel Iris Xe (Vulkan) の有効化とメモリ帯域の最適化
+# VulkanバックエンドとIntel Iris Xeなどの統合GPUを有効化
 setx OLLAMA_VULKAN 1
+setx OLLAMA_IGPU_ENABLE 1
+```
+
+`setx` は以降に起動するプロセスに反映されます。タスクトレイから **Quit Ollama** でOllamaを終了し、スタートメニューから起動し直してからモデルをロードしてください。
+
+```powershell
+# 新しく開いたPowerShellで設定値を確認
+$env:OLLAMA_VULKAN
+$env:OLLAMA_IGPU_ENABLE
+
+# モデル実行中に別のPowerShellから確認
+ollama ps
+```
+
+`PROCESSOR` が `100% GPU` または `CPU/GPU` の割合表示ならGPUへオフロードされています。たとえば `6%/94% CPU/GPU` はモデルの配置割合であり、GPU使用率そのものではありません。`100% CPU` の場合は `%LOCALAPPDATA%\Ollama\server.log` を確認してください。`dropping integrated GPU; to enable, set OLLAMA_IGPU_ENABLE=1` と出ていれば、統合GPUの有効化設定が反映されていません。
+
+### 2.2. メモリ使用量・Docker接続の設定（任意）
+以下はGPUを有効にする設定ではありません。長いコンテキストのメモリ使用量や、複数モデルの同時ロード、Dockerからの接続を調整する場合に設定します。
+
+```powershell
+# Flash Attention対応時のメモリ使用量を抑える（対応状況による）
 setx OLLAMA_FLASH_ATTENTION 1
+
+# Flash Attention使用時のKVキャッシュ量を削減
 setx OLLAMA_KV_CACHE_TYPE "q8_0"
+
+# 同時ロードするモデル数を制限し、メモリ競合を避ける
 setx OLLAMA_MAX_LOADED_MODELS 1
 
 # Dockerコンテナ（host.docker.internal）からの接続を許可
 setx OLLAMA_HOST "0.0.0.0:11434"
 ```
 
-設定後、画面右下タスクトレイの Ollama アイコンを右クリックして **Quit Ollama** を選択し、スタートメニューから再起動します。
+`OLLAMA_HOST` はDockerから接続する場合の設定で、推論速度を上げるものではありません。`0.0.0.0` は全ネットワークインターフェースで待ち受けるため、ファイアウォールで信頼できる接続元に制限してください。これらの値を変更した場合も、Ollamaを終了して再起動してください。
 
-### 2.2. モデルのダウンロード
+### 2.3. モデルのダウンロード
 用途別に以下のモデルを取得します。
 
 ```powershell

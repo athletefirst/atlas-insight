@@ -100,7 +100,7 @@ flowchart TB
 
 ### 2.1 Directory Layout & Naming Convention
 
-To avoid cross-platform path issues, all filenames and directories under managed folders use **lowercase snake_case (`_`)**. Documentation, executable notebooks, operational guides, and domain knowledge sources live under `docs/` (built with MkDocs Material), cleanly separated from agent configurations and application source code.
+To avoid cross-platform path issues, all filenames and directories under managed folders use **lowercase snake_case (`_`)**. Documentation, executable notebooks, and domain knowledge sources live under `docs/` (built with MkDocs Material); shared operational guides live in the repository-root `operations/` directory, cleanly separated from agent configurations and application source code.
 
 ```text
 atlas-of-insight/
@@ -109,6 +109,10 @@ atlas-of-insight/
 ├── .github/
 │   └── copilot-instructions.md         # Copilot instructions (Vision, PoC, ADRs, Principles, NFRs)
 ├── .clinerules                         # Cline instructions (Plan: Detailed Design / Act: Code & Tests)
+├── operations/                         # Shared platform, AI workflow & setup guides
+│   ├── ai_development_pipeline.md     # This document (Platform specification & workflow guide)
+│   ├── concept_and_setup.md           # Master concept and setup guide
+│   └── setup_checklist.md             # Environment setup & health-check runbook
 ├── dev/
 │   ├── Dockerfile                      # Python + OpenJDK 17 + Kotlin LSP + PDF export dependencies
 │   ├── requirements_dev.txt            # Jupyter / Qdrant / Ollama / MkDocs packages
@@ -120,9 +124,6 @@ atlas-of-insight/
 │   └── server.py                       # FastMCP + Host Ollama Qdrant MCP server
 ├── docs/                               # [Knowledge Assets: CC BY-SA 4.0] MkDocs root
 │   ├── index.md                        # Project-specific vision & goals (filled by template users)
-│   ├── operations/                     # Shared platform, AI workflow & setup guides
-│   │   ├── ai_development_pipeline.md  # This document (Platform specification & workflow guide)
-│   │   └── setup_checklist.md          # Environment setup & health-check runbook
 │   ├── principles/                     # Long-lived design philosophies, NFRs & conventions
 │   │   ├── design_principles.md
 │   │   ├── architecture_principles.md
@@ -320,7 +321,7 @@ Defines Cline's role as **Tech Lead & Implementation Engineer**, governing featu
 * **Phase 1 (`Insight → ADR → Principles`)**: Synthesize evidence into ADRs (`docs/adr/`) and principles/NFRs (`docs/principles/`), storing each topic atomically in Qdrant.
 * **Phase 2 (`Feature-Level Detailed Design`)**: Switch to Cline (**Plan** mode) to generate feature specs in `docs/details/` grounded in stored ADRs and principles.
 * **Phase 3 (`Autonomous Implementation & Verification`)**: Switch to Cline (**Act** mode) to implement code in `src/`, run `pytest` in `tests/`, resolve failures, and log completion under `[Implemented: ...]`.
-* **Phase 4 (`Publishing & Sharing Knowledge`)**: Preview the knowledge base via `mkdocs serve` or export a complete PDF bundle via `ENABLE_PDF_EXPORT=1 mkdocs build` *(see `docs/operations/setup_checklist.md` for step-by-step verification commands)*.
+* **Phase 4 (`Publishing & Sharing Knowledge`)**: Preview the knowledge base via `mkdocs serve` or export a complete PDF bundle via `ENABLE_PDF_EXPORT=1 mkdocs build` *(see `operations/setup_checklist.md` for step-by-step verification commands)*.
 
 ---
 

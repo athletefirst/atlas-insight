@@ -200,11 +200,12 @@ atlas-of-insight/
 │   ├── tasks.json
 │   ├── launch.json
 │   └── extensions.json
+├── operations/
+│   ├── ai_development_pipeline.md
+│   ├── concept_and_setup.md
+│   └── setup_checklist.md
 ├── docs/
 │   ├── index.md
-│   ├── operations/
-│   │   ├── ai_development_pipeline.md
-│   │   └── setup_checklist.md
 │   ├── principles/
 │   │   ├── customer_safety_first.md
 │   │   ├── naming_convention.md
