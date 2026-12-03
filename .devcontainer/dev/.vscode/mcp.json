@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "qdrant": {
+      "type": "sse",
+      "url": "http://mcp-qdrant:8000/sse"
+    }
+  }
+}

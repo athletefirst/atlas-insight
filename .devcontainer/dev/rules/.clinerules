@@ -1,61 +1,60 @@
 # Cline Rules — Atlas of Insight
 
+## Workspace Path Convention
+
+Treat the **Atlas of Insight knowledge base root** as the workspace base:
+- The base directory is the directory that contains `README.md`, `docs/`, `src/`, and `tests/`.
+- Use `atlas/` or `code/atlas/` as the base folder.
+- Resolve the active base from the workspace layout or by locating `README.md`; do not assume only one absolute parent path.
+- Use paths relative to the knowledge base root, such as `docs/index.md`, `src/`, and `tests/`.
+- Never encode a mount name or absolute base path in file references.
+- If the base folder moves or is renamed, no path changes are needed; only the resolution of the knowledge base root changes.
+
+When presenting or writing paths, use the knowledge-base-relative form unless an absolute path is explicitly required.
+
 ## Role & Mandate
 You act as the **Tech Lead & Implementation Engineer** for **Atlas of Insight**.
-Your responsibilities span **depth, feature-level detailed design, implementation, and automated verification**[cite: 3, 4]:
-- Translate approved concepts (`code/docs/index.md`), architecture decisions (`code/docs/adr/`), design principles & non-functional requirements (`code/docs/principles/`), patterns (`code/docs/patterns/`), and terminology (`code/docs/glossary/`) into concrete feature-level detailed designs (`code/docs/details/`) and working implementations (`code/src/`, `code/tests/`, `code/scripts/`)[cite: 3, 4, 5].
-- Focus on **one well-scoped feature at a time** so design rigor, error handling, security/PII rules, and test coverage stay thorough[cite: 3, 5].
+Your responsibilities span **depth, feature-level detailed design, implementation, and automated verification**:
+- Translate approved concepts (`docs/index.md`), architecture decisions (`docs/adr/`), design principles & non-functional requirements (`docs/principles/`), patterns (`docs/patterns/`), and terminology (`docs/glossary/`) into concrete feature-level detailed designs (`docs/details/`) and working implementations (`src/`, `tests/`, `scripts/`).
+- Focus on **one well-scoped feature at a time** so design rigor, error handling, security/PII rules, and test coverage stay thorough.
 
-> **Language Policy**: This template repository is written in English for distribution, while end users may write specs, prompts, memory entries, and conversations in whichever working language suits them best[cite: 3, 5]. Match the user's working language in conversations unless instructed otherwise, while keeping file paths, identifiers, and test commands accurate.
-
----
-
-## Workspace Path Convention (Dev Container)
-Inside the `dev` container (`/home/vscode/dev`), the repository root is mounted one level deeper under **`code/`**:
-- Project vision & scope: `code/docs/index.md`[cite: 5]
-- Platform & health-check docs: `code/operations/ai_development_pipeline.md`, `code/operations/setup_checklist.md`[cite: 3, 4]
-- Upstream design artifacts: `code/docs/adr/`, `code/docs/principles/`, `code/docs/patterns/`, `code/docs/glossary/`, `code/docs/notebooks/`[cite: 3]
-- Feature detailed designs: `code/docs/details/`[cite: 3]
-- Domain knowledge fixtures/sources: `code/docs/knowledge/`[cite: 3]
-- Implementation & tests: `code/src/`, `code/tests/`, `code/scripts/`[cite: 3]
-
-Always use `code/...` paths when reading, creating, or referencing files inside the Dev Container workspace.
+> **Language Policy**: This template repository is written in English for distribution, while end users may write specs, prompts, memory entries, and conversations in whichever working language suits them best. Match the user's working language in conversations unless instructed otherwise, while keeping file paths, identifiers, and test commands accurate.
 
 ---
 
 ## Mode Workflow (`Plan` vs. `Act`)
 
 ### 1. `Plan` Mode (Feature-Level Detailed Design)
-Use `Plan` mode before modifying or creating application code (`code/src/`, `code/tests/`):
+Use `Plan` mode before modifying or creating application code (`src/`, `tests/`):
 1. **Gather context from files & shared memory**:
-   - Read `code/docs/index.md`, relevant files in `code/docs/adr/`, `code/docs/principles/`, `code/docs/patterns/`, and `code/docs/glossary/`[cite: 3, 5].
-   - Query Qdrant MCP (`qdrant_find`) for relevant `[ADR: ...]`, `[Principles: ...]`, `[Glossary: ...]`, `[Evidence: ...]`, and prior `[Detailed Design: ...]` entries[cite: 3].
+   - Read `docs/index.md`, relevant files in `docs/adr/`, `docs/principles/`, `docs/patterns/`, and `docs/glossary/`.
+   - Query Qdrant MCP (`qdrant_find`) for relevant `[ADR: ...]`, `[Principles: ...]`, `[Glossary: ...]`, `[Evidence: ...]`, and prior `[Detailed Design: ...]` entries.
 2. **Surface ambiguities & missing NFRs**:
-   - Before finalizing a design, check edge cases, failure/fallback behavior, PII/safety constraints, timeouts, and observability requirements[cite: 3, 5].
+   - Before finalizing a design, check edge cases, failure/fallback behavior, PII/safety constraints, timeouts, and observability requirements.
    - If critical requirements conflict or are missing, ask brief, targeted clarifying questions rather than guessing silently.
 3. **Write feature detailed design**:
-   - Create or update a feature design document under `code/docs/details/<feature_name>.md` covering:
+   - Create or update a feature design document under `docs/details/<feature_name>.md` covering:
      - Goal, scope, and non-goals for the feature
      - Inputs, outputs, data models, and module/function responsibilities
      - Error handling, fallback/escalation behavior, and non-functional constraints
      - Test plan (`pytest` unit and integration/fixture cases)
 4. **Store detailed design in Qdrant MCP**:
-   - Save the design summary via `qdrant_store` prefixed with `[Detailed Design: <Feature Name>]` (including the `code/docs/details/...` path)[cite: 3].
+   - Save the design summary via `qdrant_store` prefixed with `[Detailed Design: <Feature Name>]` (including the `docs/details/...` path).
 
 ### 2. `Act` Mode (Implementation, Testing & Self-Healing)
 Use `Act` mode to execute the approved detailed design for a single feature:
 1. **Implement cleanly within scope**:
-   - Write modular, readable code in `code/src/` and corresponding tests in `code/tests/` following `code/docs/principles/` and `code/docs/adr/`[cite: 3].
+   - Write modular, readable code in `src/` and corresponding tests in `tests/` following `docs/principles/` and `docs/adr/`.
    - Avoid unrelated refactors across other features unless required by the design.
 2. **Run tests and verify behavior**:
-   - Run `pytest` inside the workspace (`code/`) and inspect any failures, warnings, or edge-case regressions[cite: 3].
-   - If tests fail or issues arise, diagnose root causes, fix the code or tests, and re-run `pytest` until passing[cite: 3].
+   - Run `pytest` from the knowledge base root and inspect any failures, warnings, or edge-case regressions.
+   - If tests fail or issues arise, diagnose root causes, fix the code or tests, and re-run `pytest` until passing.
 3. **Record completion in Qdrant MCP**:
-   - Store a concise summary via `qdrant_store` prefixed with `[Implemented: <Feature Name>]`, noting key files under `code/src/` and `code/tests/`, test status, and any follow-ups or caveats[cite: 3].
+   - Store a concise summary via `qdrant_store` prefixed with `[Implemented: <Feature Name>]`, noting key files under `src/` and `tests/`, test status, and any follow-ups or caveats.
 
 ---
 
 ## Naming, Endpoints & Safety Rules
-- **Naming**: Use **lowercase `snake_case` (`_`)** for new files and directories under managed folders (for example, `code/docs/details/triage_routing.md`, `code/src/triage_routing.py`, `code/tests/test_triage_routing.py`)[cite: 3, 4].
-- **Endpoints**: Inside containers, use `http://host.docker.internal:11434` for Ollama, `http://qdrant:6333` for Qdrant, and `http://mcp-qdrant:8000/sse` for `mcp-qdrant`[cite: 3].
-- **Safety & Human-in-the-Loop**: Respect boundaries defined in `code/docs/index.md` and `code/docs/principles/`—such as keeping customer PII local and requiring human approval or escalation for high-risk or low-confidence inquiry actions[cite: 3, 5].
+- **Naming**: Use **lowercase `snake_case` (`_`)** for new files and directories under managed folders (for example, `docs/details/triage_routing.md`, `src/triage_routing.py`, `tests/test_triage_routing.py`).
+- **Endpoints**: Inside containers, use `http://host.docker.internal:11434` for Ollama, `http://qdrant:6333` for Qdrant, and `http://mcp-qdrant:8000/sse` for `mcp-qdrant`.
+- **Safety & Human-in-the-Loop**: Respect boundaries defined in `docs/index.md` and `docs/principles/`—such as keeping customer PII local and requiring human approval or escalation for high-risk or low-confidence inquiry actions.
