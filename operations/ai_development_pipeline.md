@@ -55,7 +55,7 @@ Keep observations, measurements, interpretations, and decisions distinct. An unr
 | Glossary | `docs/glossary/` | Stable, unambiguous definitions |
 | Example sources | `docs/knowledge/` | Clearly labeled templates, not authoritative policy |
 
-Use the ADR template at `docs/principles/adr_template.md`. Mark sample decisions as illustrative and identify when evidence is absent.
+Use the ADR template at `docs/adr/adr_template.md`. Mark sample decisions as illustrative and identify when evidence is absent.
 
 ## Notebook language and kernel conventions
 

@@ -40,12 +40,16 @@ atlas/
 │   │   │   ├── mcp.json
 │   │   │   └── settings.json
 │   │   ├── rules/
+│   │   │   ├── .clinerules
+│   │   │   └── copilot-instructions.md
 │   │   ├── Dockerfile
 │   │   └── requirements_dev.txt
 │   ├── mcp-qdrant/
-│   ├── ollama/
+│   │   ├── Dockerfile
+│   │   └── app/
+│   │       └── server.py
+│   ├── cline_mcp_setup.md
 │   ├── devcontainer.json
-│   ├── docker-compose.local-ollama.yml
 │   └── docker-compose.yml
 ├── docs/
 │   ├── adr/
@@ -67,6 +71,7 @@ atlas/
 ```
 
 See [operations/setup_checklist.md](operations/setup_checklist.md) for the setup sequence and the complete documentation-oriented tree.
+The optional Compose stack runs Qdrant, Open WebUI, and the Qdrant MCP server; Ollama runs on the host when needed.
 
 ## Start here
 

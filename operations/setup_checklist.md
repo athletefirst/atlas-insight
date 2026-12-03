@@ -29,14 +29,11 @@ atlas/
 │   │   ├── Dockerfile
 │   │   └── requirements_dev.txt
 │   ├── mcp-qdrant/
-│   │   ├── cline_mcp_settings.json
-│   │   └── server.py
-│   ├── ollama/
 │   │   ├── Dockerfile
-│   │   ├── ollama-models.txt
-│   │   └── pull-models.sh
+│   │   └── app/
+│   │       └── server.py
+│   ├── cline_mcp_setup.md
 │   ├── devcontainer.json
-│   ├── docker-compose.local-ollama.yml
 │   └── docker-compose.yml
 ├── docs/
 │   ├── adr/
@@ -82,17 +79,17 @@ Do not add application `src/` or automated `tests/` directories as part of this 
 - Open the repository in VS Code and use **Reopen in Container** when prompted.
 - Keep local credentials and environment-specific settings out of tracked files.
 
-The selected Dev Container configuration is `.devcontainer/devcontainer.json`, which uses `.devcontainer/docker-compose.local-ollama.yml`.
+The selected Dev Container configuration is `.devcontainer/devcontainer.json`, which uses `.devcontainer/docker-compose.yml`. Ollama is not included in Compose; when local model inference or embeddings are needed, run Ollama on the host.
 
 ### Enable Kotlin notebooks
 
-The Dev Container installs the Kotlin Jupyter kernel and OpenJDK 17, with `JAVA_HOME` set to `/usr/lib/jvm/java-17-openjdk-amd64`. After these configuration changes, rebuild the container in VS Code (**Dev Containers: Rebuild Container**). In a new `.ipynb` notebook, use **Select Kernel** and choose **Kotlin**. The existing experiment template remains Python-based; choose Kotlin explicitly for notebooks that should run Kotlin cells.
+The Dev Container installs the Kotlin Jupyter kernel and OpenJDK 17, with `JAVA_HOME` set to `/usr/lib/jvm/java-17-openjdk-amd64`. Rebuild the container in VS Code (**Dev Containers: Rebuild Container**) after changing its image or development requirements. The experiment template uses the Python kernel; for a Kotlin notebook, use **Select Kernel** and choose **Kotlin**.
 
 To start the optional stack manually from the repository root:
 
 ```bash
-docker compose -f .devcontainer/docker-compose.local-ollama.yml up -d --build
-docker compose -f .devcontainer/docker-compose.local-ollama.yml ps
+docker compose -f .devcontainer/docker-compose.yml up -d --build
+docker compose -f .devcontainer/docker-compose.yml ps
 ```
 
 ## 4. Check services only when needed
@@ -114,7 +111,7 @@ For manual Cline configuration, see [Cline Qdrant MCP setup](../.devcontainer/cl
 Do not expose local services to untrusted networks. Stop the optional stack when it is not in use:
 
 ```bash
-docker compose -f .devcontainer/docker-compose.local-ollama.yml down
+docker compose -f .devcontainer/docker-compose.yml down
 ```
 
 ## 5. Work with concepts and notebooks
