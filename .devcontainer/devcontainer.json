@@ -5,8 +5,7 @@
 	// Update the 'dockerComposeFile' list if you have more compose files or use different names.
 	// The .devcontainer/docker-compose.yml file contains any overrides you need/want to make.
 	"dockerComposeFile": [
-		// "docker-compose.yml"
-		"docker-compose.local-ollama.yml"
+		"docker-compose.yml"
 	],
 	// Adding the forward port for VS Code IDE.
 	// "forwardPorts": [
@@ -17,6 +16,7 @@
 	"service": "dev",
 	// The optional 'workspaceFolder' property is the path VS Code should open by default when
 	// connected. This is typically a file mount in .devcontainer/docker-compose.yml
+	// Compose mounts the Atlas repository at /home/vscode/dev/atlas.
 	"workspaceFolder": "/home/vscode/dev",
 	"customizations": {
 		"vscode": {
@@ -59,9 +59,9 @@
 				"tamasfe.even-better-toml",
 				"ms-python.black-formatter",
 				"ms-python.debugpy",
-				"fwcd.kotlin",
 				"ms-toolsai.jupyter",
 				"bierner.markdown-mermaid",
+				"fwcd.kotlin",
 				"saoudrizwan.claude-dev"
 			]
 		}
@@ -69,7 +69,7 @@
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [9000],
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "pip3 --disable-pip-version-check --no-cache-dir install --upgrade -r ./code/requirements.txt",
+	"postCreateCommand": "pip3 --disable-pip-version-check --no-cache-dir install --upgrade -r ./atlas/requirements.txt && python -m kotlin_kernel fix-kernelspec-location",
 	// Comment out to connect as root instead.
 	"remoteUser": "vscode"
 }
