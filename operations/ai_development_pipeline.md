@@ -65,12 +65,13 @@ Use the ADR template at `docs/principles/adr_template.md`. Mark sample decisions
 
 ## Shared memory (optional)
 
-When the Qdrant MCP service is configured and the user has authorized its use:
+When the `qdrant-mcp-server` is available and this workflow is authorized, use its tools based on the request's intent; users do not need to name a tool on every turn.
 
-1. Search for relevant existing evidence and decisions before proposing a conflicting direction.
-2. Store one topic per entry, with a classification tag and repository-relative source path.
-3. Use `[Evidence: ...]`, `[ADR: ...]`, `[Principles: ...]`, or `[Glossary: ...]` as applicable.
-4. Do not store sensitive or personal data. Do not treat stored notes as a substitute for checking their source documents and status.
+1. Use `search_notes` before relying on prior decisions, known issues, or shared knowledge that could affect the current work. Search results are discovery aids, not authoritative sources; check the referenced document and confirm its current status.
+2. Use `store_note` for finalized decisions, validated findings, or confirmed root causes and resolutions, or when the user explicitly asks to remember something. Do not store drafts, hypotheses, unrun experiment results, routine conversation, or illustrative examples as facts.
+3. Keep each note atomic and include a classification such as `[Evidence: ...]`, `[ADR: ...]`, `[Principles: ...]`, or `[Glossary: ...]`, plus its repository-relative source path.
+4. Never store personal, confidential, or credential data. Ask first when authorization or sensitivity is unclear.
+5. Natural-language intent can guide tool selection, but does not guarantee that a tool is available, approved, or successfully called. Report completion only after a successful tool result.
 
 ## Repository layout
 
@@ -92,7 +93,7 @@ When the optional local AI stack is running:
 | --- | --- | --- |
 | Ollama on host | `http://host.docker.internal:11434` | Local inference and embeddings |
 | Qdrant | `http://qdrant:6333` | Vector storage |
-| Qdrant MCP | `http://mcp-qdrant:8000/sse` | Optional shared knowledge search/store |
+| Qdrant MCP | `http://mcp-qdrant:8000/mcp` | Optional shared knowledge search/store |
 | Open WebUI | `http://open-webui:8080` | Optional local exploration UI |
 
 Do not assume these services or a particular model are required for every experiment. Record the actual environment and versions used.

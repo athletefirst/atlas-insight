@@ -105,7 +105,9 @@ The optional stack provides Qdrant, Open WebUI, and the Qdrant MCP server. Ollam
 | Qdrant | `http://qdrant:6333` | `http://localhost:6333` |
 | Qdrant dashboard | — | `http://localhost:6333/dashboard` |
 | Open WebUI | `http://open-webui:8080` | `http://localhost:3080` |
-| Qdrant MCP | `http://mcp-qdrant:8000/sse` | `http://localhost:8000/sse` |
+| Qdrant MCP | `http://mcp-qdrant:8000/mcp` | `http://localhost:8000/mcp` |
+
+The VS Code workspace MCP entry is maintained in `.devcontainer/dev/.vscode/mcp.json` and is mounted into the Dev Container as `.vscode/mcp.json`; its server ID is `qdrant-mcp-server`. The checked-in Cline MCP settings at `.devcontainer/mcp-qdrant/cline_mcp_settings.json` auto-approve `search_notes` only, so `store_note` still requires approval. Avoid adding a duplicate MCP entry unless changing this setup.
 
 Do not expose local services to untrusted networks. Stop the optional stack when it is not in use:
 

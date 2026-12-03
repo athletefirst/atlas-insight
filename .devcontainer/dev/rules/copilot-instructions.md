@@ -33,4 +33,9 @@ Act as a concept, research, and design partner for a knowledge-base template. Th
 
 ## Optional shared memory
 
-Use Qdrant MCP only when available and authorized. Search existing entries before proposing conflicting decisions. Store one atomic topic at a time with a classification tag and repository-relative path; never store sensitive data.
+Use the `qdrant-mcp-server` tools when available and this workflow is authorized; users do not need to name a tool in every request.
+
+- Use `search_notes` before relying on prior decisions, known issues, or shared knowledge that could affect the current work. Treat results as discovery aids, then verify relevant claims against their source documents and current status.
+- Use `store_note` for finalized decisions, validated findings, or confirmed root causes and resolutions, or when the user explicitly asks to remember something. Do not store drafts, hypotheses, unrun experiment results, routine conversation, or illustrative examples as facts.
+- Store one topic per note and include an appropriate classification and repository-relative source path. Do not store personal, confidential, or credential data; ask first if authorization or sensitivity is unclear.
+- Tool selection is not guaranteed by natural-language phrasing alone. Check tool availability and approval requirements rather than claiming an action succeeded unless it did.
