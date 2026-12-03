@@ -39,6 +39,7 @@ Confirm that all required files and directories are placed in their expected loc
   - [ ] `mcp-qdrant/server.py` (FastMCP server integrated with host Ollama)
 - [ ] **2-2. AI Agent Configuration & Instructions**
   - [ ] `dev/.vscode/mcp.json` (Copilot SSE connection config: `http://mcp-qdrant:8000/sse`)
+  - [ ] `cline_mcp_settings.json` (Cline SSE connection config for `atlas-qdrant`)
   - [ ] `.github/copilot-instructions.md` (Chief Architect instructions)
   - [ ] `.clinerules` (Tech Lead & Implementation Engineer instructions)
 - [ ] **2-3. Documentation & Knowledge Layers (MkDocs)**
@@ -114,6 +115,23 @@ curl -I -m 3 http://mcp-qdrant:8000/sse
 
 * [ ] **4-3. Verify Cline MCP connection & Auto-approve settings**
 * Register `http://mcp-qdrant:8000/sse` in Cline's `cline_mcp_settings.json` and confirm the server is connected (green indicator).
+* Use the following Cline MCP configuration:
+
+```json
+{
+  "mcpServers": {
+    "atlas-qdrant": {
+      "type": "sse",
+      "url": "http://mcp-qdrant:8000/sse",
+      "disabled": false,
+      "autoApprove": [
+        "qdrant_find"
+      ]
+    }
+  }
+}
+```
+
 * In Cline's **Auto-approve** settings, enable at least the following so design lookup and memory retrieval run smoothly:
 * [ ] `Read project files`
 * [ ] `Use MCP servers` (`qdrant_find` / `qdrant_store`)

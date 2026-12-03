@@ -120,8 +120,25 @@ Get the local environment and knowledge base to a point where you can start brai
 * Start the container stack (`docker compose up -d --build`) and reopen/attach the workspace in the VS Code Dev Container.
 * Verify Qdrant and MCP/local AI connectivity are healthy before starting design sessions.
 
+3. **Configure Cline MCP access**
+* Register the shared Qdrant memory server in Cline's `cline_mcp_settings.json`:
 
-3. **Outline your initial concept in `docs/index.md**`
+```json
+{
+  "mcpServers": {
+    "atlas-qdrant": {
+      "type": "sse",
+      "url": "http://mcp-qdrant:8000/sse",
+      "disabled": false,
+      "autoApprove": [
+        "qdrant_find"
+      ]
+    }
+  }
+}
+```
+
+4. **Outline your initial concept in `docs/index.md**`
 * Write rough bullet points in `docs/index.md` covering:
 * What inquiry-handling problem you are solving and for whom
 * Target channels, operational constraints, and non-goals

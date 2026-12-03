@@ -290,6 +290,23 @@ Configures MkDocs Material with `mkdocs-jupyter` and `with-pdf` plugins so Markd
 
 Configures GitHub Copilot (`dev/.vscode/mcp.json`) and Cline (`cline_mcp_settings.json`) to connect to `mcp-qdrant` over SSE at `http://mcp-qdrant:8000/sse`.
 
+**Cline MCP settings (`cline_mcp_settings.json`)**
+
+```json
+{
+  "mcpServers": {
+    "atlas-qdrant": {
+      "type": "sse",
+      "url": "http://mcp-qdrant:8000/sse",
+      "disabled": false,
+      "autoApprove": [
+        "qdrant_find"
+      ]
+    }
+  }
+}
+```
+
 ---
 
 ## 4. Agent Collaboration Protocol (Memory Tags & Instruction Files)
