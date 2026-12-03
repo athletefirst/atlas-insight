@@ -5,23 +5,27 @@ from fastmcp import FastMCP
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, PointStruct, VectorParams
 
-QDRANT_URL = os.getenv("QDRANT_URL", "http://qdrant:6333")
-COLLECTION_NAME = os.getenv("COLLECTION_NAME", "atlas_of_insight")
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://docker.internal")
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "bge-m3")
+QDRANT_URL = os.environ["QDRANT_URL"]
+COLLECTION_NAME = os.environ.get("COLLECTION_NAME", "atlas_of_insight")
+OLLAMA_URL = os.environ["OLLAMA_URL"].rstrip("/")
+EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "bge-m3")
 
-mcp = FastMCP("atlas-qdrant")
+mcp = FastMCP("qdrant-memory")
 qdrant = QdrantClient(url=QDRANT_URL)
 
 
-def get_embedding(text: str) -> list[float]:
-    resp = httpx.post(
-        f"{OLLAMA_URL}/api/embed",
-        json={"model": EMBEDDING_MODEL, "input": text},
-        timeout=60.0,
-    )
-    resp.raise_for_status()
-    return resp.json()["embeddings"][0]
+def embed_text(text: str) -> list[float]:
+    with httpx.Client(timeout=60.0) as client:
+        res = client.post(
+            f"{OLLAMA_URL}/api/embed",
+            json={"model": EMBEDDING_MODEL, "input": text},
+        )
+        res.raise_for_status()
+        data = res.json()
+        embeddings = data.get("embeddings") or []
+        if not embeddings:
+            raise RuntimeError(f"Unexpected embedding response: {data}")
+        return embeddings[0]
 
 
 def ensure_collection(vector_size: int) -> None:
@@ -33,45 +37,40 @@ def ensure_collection(vector_size: int) -> None:
 
 
 @mcp.tool()
-def qdrant_find(query: str, limit: int = 5) -> str:
-    vector = get_embedding(query)
-    if not qdrant.collection_exists(COLLECTION_NAME):
-        return "Collection is empty. No knowledge stored yet."
-
-    hits = qdrant.query_points(
+def store_note(content: str, metadata: dict | None = None) -> str:
+    """Store a note or knowledge snippet in Qdrant using Ollama embeddings."""
+    vec = embed_text(content)
+    ensure_collection(len(vec))
+    point_id = str(uuid.uuid4())
+    payload = {"text": content, **(metadata or {})}
+    qdrant.upsert(
         collection_name=COLLECTION_NAME,
-        query=vector,
-        limit=limit,
-    ).points
-
-    if not hits:
-        return "No matching documents found."
-
-    results = []
-    for i, hit in enumerate(hits, 1):
-        payload = hit.payload or {}
-        content = payload.get("document") or payload.get("text") or str(payload)
-        meta = payload.get("metadata", {})
-        results.append(f"[{i}] (score: {hit.score:.3f}) {meta}\n{content}")
-    return "\n\n---\n\n".join(results)
+        points=[PointStruct(id=point_id, vector=vec, payload=payload)],
+    )
+    return f"Stored point {point_id} in '{COLLECTION_NAME}'."
 
 
 @mcp.tool()
-def qdrant_store(information: str, metadata: dict | None = None) -> str:
-    vector = get_embedding(information)
-    ensure_collection(len(vector))
-
-    point = PointStruct(
-        id=str(uuid.uuid4()),
-        vector=vector,
-        payload={
-            "document": information,
-            "metadata": metadata or {},
-        },
+def search_notes(query: str, limit: int = 5) -> list[dict]:
+    """Search similar notes in Qdrant using Ollama embeddings."""
+    vec = embed_text(query)
+    if not qdrant.collection_exists(COLLECTION_NAME):
+        return []
+    results = qdrant.query_points(
+        collection_name=COLLECTION_NAME,
+        query=vec,
+        limit=limit,
+        with_payload=True,
     )
-    qdrant.upsert(collection_name=COLLECTION_NAME, points=[point])
-    return f"Successfully stored insight into '{COLLECTION_NAME}'."
+    return [
+        {
+            "id": str(p.id),
+            "score": p.score,
+            "payload": p.payload,
+        }
+        for p in results.points
+    ]
 
 
 if __name__ == "__main__":
-    mcp.run(transport="sse", host="0.0.0.0", port=8000)
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=8000)
