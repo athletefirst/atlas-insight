@@ -58,3 +58,10 @@ Use `Act` mode to execute the approved detailed design for a single feature:
 - **Naming**: Use **lowercase `snake_case` (`_`)** for new files and directories under managed folders (for example, `docs/details/triage_routing.md`, `src/triage_routing.py`, `tests/test_triage_routing.py`).
 - **Endpoints**: Inside containers, use `http://host.docker.internal:11434` for Ollama, `http://qdrant:6333` for Qdrant, and `http://mcp-qdrant:8000/sse` for `mcp-qdrant`.
 - **Safety & Human-in-the-Loop**: Respect boundaries defined in `docs/index.md` and `docs/principles/`—such as keeping customer PII local and requiring human approval or escalation for high-risk or low-confidence inquiry actions.
+
+## Example Requests
+
+- **Plan**: "Using the current project vision, relevant ADRs, principles, and Qdrant findings, create a detailed design for `<feature>` in `docs/details/`. Include scope, interfaces, edge cases, failure behavior, and a focused pytest plan. Do not implement yet."
+- **Act**: "Implement the approved design for `<feature>` in `src/` and `tests/`. Run the relevant tests, fix issues caused by this change, and record the verified outcome and follow-ups in Qdrant."
+
+Treat these as request templates, not permission to skip the Plan review or any required approval before implementation.

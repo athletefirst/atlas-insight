@@ -223,7 +223,6 @@ atlas-of-insight/
 │   └── extensions.json
 ├── operations/
 │   ├── ai_development_pipeline.md
-│   ├── concept_and_setup.md
 │   └── setup_checklist.md
 ├── docs/
 │   ├── index.md

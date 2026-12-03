@@ -50,8 +50,8 @@ Confirm that all required files and directories are placed in their expected loc
 - [ ] **2-2. AI Agent Configuration & Instructions**
   - [ ] `dev/.vscode/mcp.json` (Copilot SSE connection config: `http://mcp-qdrant:8000/sse`)
   - [ ] `cline_mcp_settings.json` (Cline SSE connection config for `atlas-qdrant`)
-  - [ ] `.github/copilot-instructions.md` (Chief Architect instructions)
-  - [ ] `.clinerules` (Tech Lead & Implementation Engineer instructions)
+  - [ ] `.devcontainer/dev/rules/copilot-instructions.md` (mounted as Copilot instructions)
+  - [ ] `.devcontainer/dev/rules/.clinerules` (mounted as Cline rules)
 - [ ] **2-3. Documentation & Knowledge Layers (MkDocs)**
   - [ ] `mkdocs.yml` (site navigation, notebook rendering, and PDF export config)
   - [ ] `docs/index.md` (project-specific vision and goals)

@@ -106,12 +106,11 @@ To avoid cross-platform path issues, all filenames and directories under managed
 atlas-of-insight/
 ├── .devcontainer/
 │   └── devcontainer.json               # VS Code Dev Container configuration
-├── .github/
-│   └── copilot-instructions.md         # Copilot instructions (Vision, PoC, ADRs, Principles, NFRs)
-├── .clinerules                         # Cline instructions (Plan: Detailed Design / Act: Code & Tests)
+│   └── dev/rules/
+│       ├── copilot-instructions.md     # Copilot instructions (Vision, PoC, ADRs, Principles, NFRs)
+│       └── .clinerules                 # Cline instructions (Plan: Detailed Design / Act: Code & Tests)
 ├── operations/                         # Shared platform, AI workflow & setup guides
 │   ├── ai_development_pipeline.md     # This document (Platform specification & workflow guide)
-│   ├── concept_and_setup.md           # Master concept and setup guide
 │   └── setup_checklist.md             # Environment setup & health-check runbook
 ├── dev/
 │   ├── Dockerfile                      # Python + OpenJDK 17 + Kotlin LSP + PDF export dependencies
@@ -341,13 +340,13 @@ To keep Qdrant entries structured across knowledge layers, prefix every entry st
 * `[Detailed Design: <Feature Name>]` — Feature-level design specs generated in Cline Plan mode
 * `[Implemented: <Feature Name>]` — Completed implementation and test verification records stored in Cline Act mode
 
-### 4.2 Copilot Instructions: `.github/copilot-instructions.md`
+### 4.2 Copilot Instructions: `.devcontainer/dev/rules/copilot-instructions.md`
 
-Defines Copilot's role as **Chief Architect**, governing Jupyter PoC execution, ADR and principle authoring, and atomic topic-by-topic persistence into Qdrant MCP *(see `.github/copilot-instructions.md` for the full rule set)*.
+Defines Copilot's role as **Chief Architect**, governing Jupyter PoC execution, ADR and principle authoring, and atomic topic-by-topic persistence into Qdrant MCP. The Dev Container mounts this source file as the active Copilot instructions.
 
-### 4.3 Cline Instructions: `.clinerules`
+### 4.3 Cline Instructions: `.devcontainer/dev/rules/.clinerules`
 
-Defines Cline's role as **Tech Lead & Implementation Engineer**, governing feature-level detailed design in **Plan** mode and implementation, `pytest` verification, self-healing, and completion logging in **Act** mode *(see `.clinerules` for the full rule set)*.
+Defines Cline's role as **Tech Lead & Implementation Engineer**, governing feature-level detailed design in **Plan** mode and implementation, `pytest` verification, and completion logging in **Act** mode. The Dev Container mounts this source file as the active Cline rules.
 
 ---
 

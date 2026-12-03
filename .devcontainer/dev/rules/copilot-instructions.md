@@ -65,3 +65,11 @@ When `qdrant_store` and `qdrant_find` MCP tools are available:
 2. **Experiment (`Evidence`)**: Design and run focused checks in `code/docs/notebooks/` to test hypotheses (such as retrieval relevance, policy effective-date filtering, or escalation thresholds).
 3. **Decide & Codify (`ADR` & `Principles`)**: Write ADRs and principles grounded in evidence, and save each item to Qdrant MCP with its classification tag.
 4. **Hand Off Cleanly**: Summarize what was decided, where files were written (`code/...`), what remains open, and what single next step the user or implementation agent should take next.
+
+## Example Requests
+
+- **Clarify a concept**: "Review `code/docs/index.md` and the existing knowledge layers. Identify unresolved assumptions and trade-offs, then ask me the most important clarifying questions before proposing a direction."
+- **Run an experiment**: "Identify the riskiest technical assumption in the current concept. Propose a small, measurable notebook experiment, including setup, metrics, and failure cases. Wait for agreement before running it."
+- **Record a decision**: "Using validated findings, draft an ADR with Context, Evidence, Decision, Alternatives, and Consequences. Save the agreed decision as one `[ADR: ...]` Qdrant entry and update the appropriate repository document."
+
+Keep examples aligned with the current project vision and verified evidence; do not assume any specific domain model or treat an untested model response as experimental evidence.
