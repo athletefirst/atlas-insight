@@ -18,11 +18,21 @@ Run Ollama natively on the host machine to take full advantage of GPU or Apple S
     curl -s http://localhost:11434/api/tags | head -c 200
     ```
 - [ ] **1-2. Pull required models**
-  - Pull the embedding model and inference/tool-calling models:
+  - Pull the embedding model:
     ```bash
     ollama pull bge-m3              # Embedding model (1024 dimensions)
-    ollama pull qwen2.5:7b          # Application inference & tool calling
-    ollama pull qwen2.5-coder:14b   # (Optional) Local coding model for Cline
+    ```
+  - Select inference models based on the host's GPU capability and available memory:
+    - **No usable GPU / CPU-only**: Start with `qwen2.5:7b`; skip the 14B coding model unless the host has sufficient memory and acceptable latency.
+    - **Discrete GPU or Apple Silicon**: Start with `qwen2.5:7b`; add `qwen2.5-coder:14b` when VRAM or unified memory is sufficient.
+    - **Intel integrated GPU (Iris)**: Test `gemma4:12b` for Plan mode, `gemma4:e4b` as a lighter fallback, and `qwen3.5:9b` for Act mode.
+  - Pull and compare only the candidates selected for the host:
+    ```bash
+    ollama pull qwen2.5:7b
+    ollama pull qwen2.5-coder:14b
+    ollama pull gemma4:12b
+    ollama pull gemma4:e4b
+    ollama pull qwen3.5:9b
     ```
   - Run `ollama list` and verify the models are present.
 

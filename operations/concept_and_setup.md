@@ -115,26 +115,10 @@ open-webui	RAG検証チャットUI	http://open-webui:8080	3080	ブラウザ: htt
 
 3.1 ホストOS側：Ollama モデルの準備
 
-**当初の案**
-
-```bash
-ollama pull bge-m3              # Embedding用（日本語高精度・次元数1024）
-ollama pull qwen2.5:7b          # アプリ実行時の推論・Tool Calling用
-ollama pull qwen2.5-coder:14b   # （任意）Clineの推論をローカルで回す場合
-```
-
-**intel iRISのGPUを使った案**
-
-- **Plan：`gemma4:12b`** — 構想の整理、設計案やトレードオフの検討を担当。重ければ `gemma4:e4b` を比較候補に。
-- **Act：`qwen3.5:9b`** — Notebook用コードの作成・修正を支援。実際の検証結果は、モデルの回答ではなく各Jupyterカーネルで確認します。
-
-```bash
-ollama pull bge-m3              # Embedding用（日本語高精度・次元数1024）
-ollama pull gemma4:12b
-ollama pull gemma4:e4b
-ollama pull qwen3.5:9b
-
-```
+GPUの有無と利用可能メモリに応じた推奨モデル選択は、
+`operations/ai_development_pipeline.md` と `operations/setup_checklist.md`
+を参照します。選択モデルを固定せず、応答速度とメモリ使用量を検証して
+プロジェクトごとに確定してください。
 
 
 3.2 docker-compose.yml ＆ Dev Container設定

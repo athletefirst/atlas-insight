@@ -114,6 +114,10 @@ Get the local environment and knowledge base to a point where you can start brai
 
 1. **Prepare local LLM runtime & models**
 * Ensure Ollama is running on the host machine and pull the required embedding and chat/coding models (for example, `bge-m3` and your preferred LLM).
+* Choose the chat/coding model from the host GPU:
+* CPU-only or no usable GPU: begin with `qwen2.5:7b`.
+* Discrete GPU or Apple Silicon: use `qwen2.5:7b`; add `qwen2.5-coder:14b` if memory and latency are acceptable.
+* Intel Iris integrated GPU: try `gemma4:12b` for Plan mode and `gemma4:e4b` as a lighter fallback; use `qwen3.5:9b` for Act mode.
 
 
 2. **Start services & attach to Dev Container**

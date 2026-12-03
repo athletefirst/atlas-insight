@@ -194,9 +194,28 @@ Install [Ollama](https://ollama.com) on the host machine and pull the required e
 
 ```bash
 ollama pull bge-m3              # Multilingual embedding model (1024 dimensions)
-ollama pull qwen2.5:7b          # General reasoning & tool-calling model
-ollama pull qwen2.5-coder:14b   # (Optional) Local coding model for Cline
+```
 
+Select the inference models according to the GPU and available memory:
+
+* **No usable GPU / CPU-only host**: Start with `qwen2.5:7b` for general reasoning
+  and tool calling. Omit `qwen2.5-coder:14b` unless benchmarked performance and
+  memory capacity justify it.
+* **Discrete GPU or Apple Silicon**: `qwen2.5:7b` is the conservative baseline.
+  Use `qwen2.5-coder:14b` when VRAM or unified memory is sufficient.
+* **Intel integrated GPU (for example, Iris)**: Use `gemma4:12b` for architecture
+  and Plan mode. If memory pressure or latency is unacceptable, compare
+  `gemma4:e4b`. Use `qwen3.5:9b` for Act mode and Notebook-assisted code changes.
+  Benchmark actual notebook execution independently of model-generated answers.
+
+Pull optional candidates only as needed:
+
+```bash
+ollama pull qwen2.5:7b
+ollama pull qwen2.5-coder:14b
+ollama pull gemma4:12b
+ollama pull gemma4:e4b
+ollama pull qwen3.5:9b
 ```
 
 ### 3.2 `docker-compose.yml`
