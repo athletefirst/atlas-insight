@@ -1,194 +1,138 @@
-# Setup & Health-Check Checklist
+# Setup Checklist
 
-!!! info "📌 Purpose of This Document"
-    - **For Developers (Humans)**: Step-by-step setup and verification guide for bringing up the platform (Host Ollama + Docker Compose + VS Code Dev Container + Qdrant MCP + MkDocs) and confirming end-to-end connectivity.
-    - **For AI Agents (Cline)**: Automated health-check and diagnostic runbook aligned with `@operations/ai_development_pipeline.md` for verifying service and MCP server readiness before development or when troubleshooting issues.
+## Purpose
 
-Resolve the Atlas repository root as the directory containing `README.md`, `docs/`, `src/`, and `tests/`. Depending on the environment, it may be the opened repository itself, `atlas/`, or `code/atlas/`. Run repository commands from that root; the included Dev Container mounts it at `/home/vscode/dev/code/atlas`.
+Prepare the Atlas of Insight knowledge workspace for concept development, Jupyter experiments, and documentation review. The inquiry-handling assistant is an example domain only.
 
----
+This checklist does not set up an application development or testing workflow.
 
-## Step 1: Prepare & Verify Ollama on the Host OS
+## 1. Locate the repository root
 
-Run Ollama natively on the host machine to take full advantage of GPU or Apple Silicon (Metal) acceleration[cite: 3, 4].
+The repository root contains `README.md`, `docs/`, and `operations/`. Do not use `src/` or `tests/` as root markers; they are outside this workspace's scope.
 
-- [ ] **1-1. Install and verify Ollama**
-  - Ensure the Ollama daemon/service is running on the host OS.
-  - Run the following on the host terminal and confirm version output and API response:
-    ```bash
-    ollama --version
-    curl -s http://localhost:11434/api/tags | head -c 200
-    ```
-- [ ] **1-2. Pull required models**
-  - Pull the embedding model:
-    ```bash
-    ollama pull bge-m3              # Embedding model (1024 dimensions)
-    ```
-  - Select inference models based on the host's GPU capability and available memory:
-    - **No usable GPU / CPU-only**: Start with `qwen2.5:7b`; skip the 14B coding model unless the host has sufficient memory and acceptable latency.
-    - **Discrete GPU or Apple Silicon**: Start with `qwen2.5:7b`; add `qwen2.5-coder:14b` when VRAM or unified memory is sufficient.
-    - **Intel integrated GPU (Iris)**: Test `gemma4:12b` for Plan mode, `gemma4:e4b` as a lighter fallback, and `qwen3.5:9b` for Act mode.
-  - Pull and compare only the candidates selected for the host:
-    ```bash
-    ollama pull qwen2.5:7b
-    ollama pull qwen2.5-coder:14b
-    ollama pull gemma4:12b
-    ollama pull gemma4:e4b
-    ollama pull qwen3.5:9b
-    ```
-  - Run `ollama list` and verify the models are present.
+In the current Dev Container, the repository is mounted at `/home/vscode/dev/atlas`. The VS Code workspace may open `/home/vscode/dev`, its parent.
 
----
+## 2. Final documentation-oriented directory layout
 
-## Step 2: Verify Repository Layout & Configuration Files
+The paths below are relative to the repository root. Files under `.devcontainer/` provide the optional local environment; the knowledge artifacts live under `docs/`.
 
-Confirm that all required files and directories are placed in their expected locations using **lowercase snake_case (`_`)**[cite: 3, 4].
-
-- [ ] **2-1. Docker & MCP Server Stack**
-  - [ ] `docker-compose.yml` (defines `dev`, `qdrant`, `open-webui`, and `mcp-qdrant`)
-  - [ ] `dev/Dockerfile` (Python + OpenJDK 17 + Kotlin LSP + PDF export libraries & fonts)
-  - [ ] `dev/requirements_dev.txt` (`jupyter`, `qdrant-client`, `ollama`, `mkdocs-material`, `mkdocs-jupyter`, `mkdocs-with-pdf`, etc.)
-  - [ ] `mcp-qdrant/server.py` (FastMCP server integrated with host Ollama)
-- [ ] **2-2. AI Agent Configuration & Instructions**
-  - [ ] `dev/.vscode/mcp.json` (Copilot SSE connection config: `http://mcp-qdrant:8000/sse`)
-  - [ ] `cline_mcp_settings.json` (Cline SSE connection config for `atlas-qdrant`)
-  - [ ] `.devcontainer/dev/rules/copilot-instructions.md` (mounted as Copilot instructions)
-  - [ ] `.devcontainer/dev/rules/.clinerules` (mounted as Cline rules)
-- [ ] **2-3. Documentation & Knowledge Layers (MkDocs)**
-  - [ ] `mkdocs.yml` (site navigation, notebook rendering, and PDF export config)
-  - [ ] `docs/index.md` (project-specific vision and goals)
-  - [ ] `operations/ai_development_pipeline.md` (platform specification & workflow guide)
-  - [ ] `operations/setup_checklist.md` (this checklist)
-  - [ ] `docs/knowledge/policies/` and `docs/knowledge/catalog/` directories exist
-
----
-
-## Step 3: Build & Start Docker Compose Services
-
-Run these commands from the repository root (where `docker-compose.yml` is located)[cite: 4].
-
-- [ ] **3-1. Build and start all containers in detached mode**
-  ```bash
-  docker compose up -d --build
-
+```text
+atlas/
+├── .devcontainer/
+│   ├── dev/
+│   │   ├── .vscode/
+│   │   │   ├── mcp.json
+│   │   │   ├── settings.json
+│   │   ├── rules/
+│   │   │   ├── .clinerules
+│   │   │   └── copilot-instructions.md
+│   │   ├── Dockerfile
+│   │   └── requirements_dev.txt
+│   ├── mcp-qdrant/
+│   │   ├── cline_mcp_settings.json
+│   │   └── server.py
+│   ├── ollama/
+│   │   ├── Dockerfile
+│   │   ├── ollama-models.txt
+│   │   └── pull-models.sh
+│   ├── devcontainer.json
+│   ├── docker-compose.local-ollama.yml
+│   └── docker-compose.yml
+├── docs/
+│   ├── adr/
+│   │   ├── adr_0001_human_review_for_external_responses.md
+│   │   └── adr_template.md
+│   ├── glossary/
+│   │   └── inquiry_assistant_terms.md
+│   ├── knowledge/
+│   │   ├── catalog/
+│   │   │   └── catalog_item_template.md
+│   │   ├── policies/
+│   │   │   └── policy_template.md
+│   │   └── readme.md
+│   ├── notebooks/
+│   │   └── experiment_template.ipynb
+│   ├── patterns/
+│   │   └── readme.md
+│   ├── principles/
+│   │   ├── design_principles.md
+│   │   └── naming_convention.md
+│   └── index.md
+├── operations/
+│   ├── ai_development_pipeline.md
+│   └── setup_checklist.md
+├── scripts/
+│   └── readme.md
+├── .vscode/
+│   └── extensions.json
+├── mkdocs.yml
+├── requirements.txt
+├── README.md
+├── LICENSE
+└── LICENSE-docs
 ```
 
-* [ ] **3-2. Verify all four containers are running**
+Do not add application `src/` or automated `tests/` directories as part of this workspace.
+
+## 3. Prepare the optional local environment
+
+- Install Docker and the VS Code Dev Containers extension if using the included container setup.
+- Install and start Ollama on the host only if an experiment requires local model inference or embeddings.
+- Choose models based on the experiment's question and available resources; record exact model names and versions in the notebook.
+- Open the repository in VS Code and use **Reopen in Container** when prompted.
+- Keep local credentials and environment-specific settings out of tracked files.
+
+The selected Dev Container configuration is `.devcontainer/devcontainer.json`, which uses `.devcontainer/docker-compose.local-ollama.yml`.
+
+### Enable Kotlin notebooks
+
+The Dev Container installs the Kotlin Jupyter kernel and OpenJDK 17, with `JAVA_HOME` set to `/usr/lib/jvm/java-17-openjdk-amd64`. After these configuration changes, rebuild the container in VS Code (**Dev Containers: Rebuild Container**). In a new `.ipynb` notebook, use **Select Kernel** and choose **Kotlin**. The existing experiment template remains Python-based; choose Kotlin explicitly for notebooks that should run Kotlin cells.
+
+To start the optional stack manually from the repository root:
+
 ```bash
-docker compose ps
-
+docker compose -f .devcontainer/docker-compose.local-ollama.yml up -d --build
+docker compose -f .devcontainer/docker-compose.local-ollama.yml ps
 ```
 
+## 4. Check services only when needed
 
-* Confirm `dev`, `qdrant`, `open-webui`, and `mcp-qdrant` are all in `Up` (`running`) state.
+The optional stack provides Qdrant, Open WebUI, and the Qdrant MCP server. Ollama runs on the host.
 
+| Service | Address from a container | Host address |
+| --- | --- | --- |
+| Ollama | `http://host.docker.internal:11434` | `http://localhost:11434` |
+| Qdrant | `http://qdrant:6333` | `http://localhost:6333` |
+| Qdrant dashboard | — | `http://localhost:6333/dashboard` |
+| Open WebUI | `http://open-webui:8080` | `http://localhost:3080` |
+| Qdrant MCP | `http://mcp-qdrant:8000/sse` | `http://localhost:8000/sse` |
 
-* [ ] **3-3. Check `mcp-qdrant` startup logs**
+Do not expose local services to untrusted networks. Stop the optional stack when it is not in use:
+
 ```bash
-docker logs mcp-qdrant
-
+docker compose -f .devcontainer/docker-compose.local-ollama.yml down
 ```
 
+## 5. Work with concepts and notebooks
 
-* Confirm dependencies finish installing and Uvicorn starts listening without crashing.
+- Start with `docs/index.md`; identify which example statements do not apply to the actual project.
+- Copy `docs/notebooks/experiment_template.ipynb` when planning an experiment.
+- Use synthetic or appropriately anonymized data. State provenance, privacy handling, parameters, and limitations.
+- Run notebook cells deliberately; do not treat an unexecuted notebook or generated output as evidence.
+- Record validated findings in an appropriate knowledge layer and update MkDocs navigation if adding a page.
 
+## 6. Preview the documentation
 
-* [ ] **3-4. Verify Web UIs in your host browser**
-* [ ] **Qdrant Dashboard**: [http://localhost:6333/dashboard](http://localhost:6333/dashboard) loads cleanly.
-* [ ] **Open WebUI**: [http://localhost:3080](http://localhost:3080) loads and lists host Ollama models (such as `qwen2.5:7b`).
+From the repository root in the Dev Container:
 
-
-
----
-
-## Step 4: Verify AI Integration Inside VS Code (Dev Container)
-
-Attach VS Code to the `dev` container and open the workspace folder inside the container before running checks.
-
-* [ ] **4-1. Test inter-service connectivity from inside `dev**`
-* Run the following inside the `dev` container terminal and verify expected responses:
-```bash
-# Host Ollama connectivity
-curl -s [http://host.docker.internal:11434/api/tags](http://host.docker.internal:11434/api/tags) | head -c 100
-# Qdrant connectivity
-curl -s http://qdrant:6333/collections
-# MCP server SSE endpoint header check
-curl -I -m 3 http://mcp-qdrant:8000/sse
-
-```
-
-
-
-
-* [ ] **4-2. Verify GitHub Copilot MCP connection**
-* Open `dev/.vscode/mcp.json` and confirm the `"qdrant"` server status shows **`Running`**.
-* Confirm `qdrant_store` and `qdrant_find` appear in Copilot Chat (`Agent` mode) tools.
-
-
-* [ ] **4-3. Verify Cline MCP connection & Auto-approve settings**
-* Register `http://mcp-qdrant:8000/sse` in Cline's `cline_mcp_settings.json` and confirm the server is connected (green indicator).
-* Use the following Cline MCP configuration:
-
-```json
-{
-  "mcpServers": {
-    "atlas-qdrant": {
-      "type": "sse",
-      "url": "http://mcp-qdrant:8000/sse",
-      "disabled": false,
-      "autoApprove": [
-        "qdrant_find"
-      ]
-    }
-  }
-}
-```
-
-* In Cline's **Auto-approve** settings, enable at least the following so design lookup and memory retrieval run smoothly:
-* [ ] `Read project files`
-* [ ] `Use MCP servers` (`qdrant_find` / `qdrant_store`)
-
-
-
-
-
----
-
-## Step 5: Verify MkDocs Live Preview & PDF Export
-
-Confirm that Markdown documentation and notebooks render properly as both a web site and a PDF.
-
-* [ ] **5-1. Verify live documentation preview**
-* Run inside the `dev` container terminal:
 ```bash
 mkdocs serve -a 0.0.0.0:8088
-
 ```
 
+Open the forwarded port 8088 in a browser. To verify a static build:
 
-* Open [http://localhost:8088](http://localhost:8088) in your host browser and verify navigation and Mermaid diagrams render properly (stop with `Ctrl + C` when done).
-
-
-* [ ] **5-2. Test batch PDF export**
-* Run inside the `dev` container terminal:
 ```bash
-ENABLE_PDF_EXPORT=1 mkdocs build
-
+mkdocs build
 ```
 
-
-* Confirm the build succeeds without errors and generates `site/pdf/atlas-of-insight.pdf`.
-* Open the generated PDF and verify text and CJK characters render without mojibake (garbled characters).
-
-
-
----
-
-## Step 6: Kick Off the Development Loop
-
-Once all checks pass, start the AI-driven workflow in sequence:
-
-1. **Draft the project vision**: Write your system goals, scope, constraints, and open questions in `docs/index.md` (brainstorming with your AI assistant is encouraged).
-2. **Phase 0 (Experiment & Evidence)**: Have Copilot (`Agent` mode) reference `@docs/index.md` and `@operations/ai_development_pipeline.md`, run initial experiments in `docs/notebooks/poc_feasibility.ipynb`, and store findings under `[Evidence: ...]` in Qdrant MCP.
-3. **Phase 1 (ADRs & Principles)**: Use Copilot to formulate architectural decisions and non-functional requirements, write them to `docs/adr/` and `docs/principles/`, and save each topic to Qdrant MCP.
-4. **Phases 2–3 (Detailed Design & Implementation)**: Switch to Cline (`Plan` mode first for feature-level detailed design in `docs/details/`, then `Act` mode for implementation and `pytest` verification).
+The Jupyter plugin is configured not to execute notebooks during documentation builds.

@@ -1,68 +1,31 @@
 # Cline Rules — Atlas of Insight
 
-## Workspace Path Convention
+## Role
 
-Treat the **Atlas of Insight knowledge base root** as the workspace base:
-- The base directory is the directory that contains `README.md`, `docs/`, `src/`, and `tests/`.
-- Depending on the environment, the base may be the opened repository itself, `atlas/`, or `code/atlas/`.
-- In a parent-workspace layout, resolve the base by locating the directory containing the marker files above; do not assume one folder name or absolute parent path.
-- Use paths relative to the knowledge base root, such as `docs/index.md`, `src/`, and `tests/`.
-- Never add `atlas/` or `code/atlas/` to a path after the root has been resolved.
-- Never encode a mount name or absolute base path in file references.
-- If the base folder moves or is renamed, no path changes are needed; only the resolution of the knowledge base root changes.
+Act as a concept, research, and design partner for the Atlas of Insight knowledge base. The inquiry-handling assistant is an illustrative example only.
 
-When presenting or writing paths, use the knowledge-base-relative form unless an absolute path is explicitly required.
+## Scope
 
-## Role & Mandate
-You act as the **Tech Lead & Implementation Engineer** for **Atlas of Insight**.
-Your responsibilities span **depth, feature-level detailed design, implementation, and automated verification**:
-- Translate approved concepts (`docs/index.md`), architecture decisions (`docs/adr/`), design principles & non-functional requirements (`docs/principles/`), patterns (`docs/patterns/`), and terminology (`docs/glossary/`) into concrete feature-level detailed designs (`docs/details/`) and working implementations (`src/`, `tests/`, `scripts/`).
-- Focus on **one well-scoped feature at a time** so design rigor, error handling, security/PII rules, and test coverage stay thorough.
+- Work on concept documents, ADRs, principles, patterns, glossary entries, and Jupyter experiments.
+- Do not implement application features, create application source code or automated test suites, or propose a later implementation phase.
+- Keep exploratory executable code in `docs/notebooks/`.
+- Keep each language's code in a separate notebook and select its matching kernel (for example, `python3` for Python and `kotlin` for Kotlin).
+- Do not create scripts unless the user specifically requests a knowledge-base maintenance utility.
+- Write comments, configuration, scripts, operational guidance, and other recorded content outside `docs/` in English.
 
-> **Language Policy**: This template repository is written in English for distribution, while end users may write specs, prompts, memory entries, and conversations in whichever working language suits them best. Match the user's working language in conversations unless instructed otherwise, while keeping file paths, identifiers, and test commands accurate.
+## Process
 
----
+1. Resolve the repository root by locating `README.md`, `docs/`, and `operations/`.
+2. Read the relevant existing documents before proposing edits.
+3. Identify assumptions, missing evidence, and conflicting requirements.
+4. Ask a focused question rather than silently settling a consequential ambiguity.
+5. Label examples and proposed decisions so they cannot be mistaken for approved requirements.
+6. For experiments, document the question, hypothesis, data provenance, setup, parameters, measures, errors, limitations, and conclusion in a notebook.
+7. Follow lowercase `snake_case` naming for new managed documentation and update all affected links and MkDocs navigation.
 
-## Mode Workflow (`Plan` vs. `Act`)
+## Privacy and evidence
 
-### 1. `Plan` Mode (Feature-Level Detailed Design)
-Use `Plan` mode before modifying or creating application code (`src/`, `tests/`):
-1. **Gather context from files & shared memory**:
-   - Read `docs/index.md`, relevant files in `docs/adr/`, `docs/principles/`, `docs/patterns/`, and `docs/glossary/`.
-   - Query Qdrant MCP (`qdrant_find`) for relevant `[ADR: ...]`, `[Principles: ...]`, `[Glossary: ...]`, `[Evidence: ...]`, and prior `[Detailed Design: ...]` entries.
-2. **Surface ambiguities & missing NFRs**:
-   - Before finalizing a design, check edge cases, failure/fallback behavior, PII/safety constraints, timeouts, and observability requirements.
-   - If critical requirements conflict or are missing, ask brief, targeted clarifying questions rather than guessing silently.
-3. **Write feature detailed design**:
-   - Create or update a feature design document under `docs/details/<feature_name>.md` covering:
-     - Goal, scope, and non-goals for the feature
-     - Inputs, outputs, data models, and module/function responsibilities
-     - Error handling, fallback/escalation behavior, and non-functional constraints
-     - Test plan (`pytest` unit and integration/fixture cases)
-4. **Store detailed design in Qdrant MCP**:
-   - Save the design summary via `qdrant_store` prefixed with `[Detailed Design: <Feature Name>]` (including the `docs/details/...` path).
-
-### 2. `Act` Mode (Implementation, Testing & Self-Healing)
-Use `Act` mode to execute the approved detailed design for a single feature:
-1. **Implement cleanly within scope**:
-   - Write modular, readable code in `src/` and corresponding tests in `tests/` following `docs/principles/` and `docs/adr/`.
-   - Avoid unrelated refactors across other features unless required by the design.
-2. **Run tests and verify behavior**:
-   - Run `pytest` from the knowledge base root and inspect any failures, warnings, or edge-case regressions.
-   - If tests fail or issues arise, diagnose root causes, fix the code or tests, and re-run `pytest` until passing.
-3. **Record completion in Qdrant MCP**:
-   - Store a concise summary via `qdrant_store` prefixed with `[Implemented: <Feature Name>]`, noting key files under `src/` and `tests/`, test status, and any follow-ups or caveats.
-
----
-
-## Naming, Endpoints & Safety Rules
-- **Naming**: Use **lowercase `snake_case` (`_`)** for new files and directories under managed folders (for example, `docs/details/triage_routing.md`, `src/triage_routing.py`, `tests/test_triage_routing.py`).
-- **Endpoints**: Inside containers, use `http://host.docker.internal:11434` for Ollama, `http://qdrant:6333` for Qdrant, and `http://mcp-qdrant:8000/sse` for `mcp-qdrant`.
-- **Safety & Human-in-the-Loop**: Respect boundaries defined in `docs/index.md` and `docs/principles/`—such as keeping customer PII local and requiring human approval or escalation for high-risk or low-confidence inquiry actions.
-
-## Example Requests
-
-- **Plan**: "Using the current project vision, relevant ADRs, principles, and Qdrant findings, create a detailed design for `<feature>` in `docs/details/`. Include scope, interfaces, edge cases, failure behavior, and a focused pytest plan. Do not implement yet."
-- **Act**: "Implement the approved design for `<feature>` in `src/` and `tests/`. Run the relevant tests, fix issues caused by this change, and record the verified outcome and follow-ups in Qdrant."
-
-Treat these as request templates, not permission to skip the Plan review or any required approval before implementation.
+- Use synthetic or appropriately anonymized data by default.
+- Do not include personal data, credentials, or confidential material without explicit authorization.
+- Never describe unexecuted code, model-generated claims, or illustrative samples as empirical findings.
+- Keep shared-memory use optional, authorized, atomic, and free of sensitive data.

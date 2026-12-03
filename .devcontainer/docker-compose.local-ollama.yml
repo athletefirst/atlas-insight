@@ -1,3 +1,6 @@
+# Ollama server URL on the host
+x-ollama-url: &ollama_url http://host.docker.internal:11434
+
 services:
   dev:
     image: "dev:python3"
@@ -30,13 +33,13 @@ services:
     ports:
       - "3080:8080"
     environment:
-      - OLLAMA_BASE_URL=http://host.docker.internal:11434
-      - WEBUI_AUTH=false
-      - VECTOR_DB=qdrant
-      - QDRANT_URI=http://qdrant:6333
-      - RAG_EMBEDDING_ENGINE=ollama
-      - RAG_EMBEDDING_MODEL=bge-m3
-      - RAG_OLLAMA_BASE_URL=http://host.docker.internal:11434
+      OLLAMA_BASE_URL: *ollama_url
+      WEBUI_AUTH: "false"
+      VECTOR_DB: qdrant
+      QDRANT_URI: http://qdrant:6333
+      RAG_EMBEDDING_ENGINE: ollama
+      RAG_EMBEDDING_MODEL: bge-m3
+      RAG_OLLAMA_BASE_URL: *ollama_url
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
@@ -55,10 +58,10 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - QDRANT_URL=http://qdrant:6333
-      - COLLECTION_NAME=atlas_of_insight
-      - OLLAMA_URL=http://host.docker.internal:11434
-      - EMBEDDING_MODEL=bge-m3
+      QDRANT_URL: http://qdrant:6333
+      COLLECTION_NAME: atlas_of_insight
+      OLLAMA_URL: *ollama_url
+      EMBEDDING_MODEL: bge-m3
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:

@@ -1,7 +1,4 @@
-pip
-build
-pytest
-pytest-cov
 ipykernel
+kotlin-jupyter-kernel==0.19.0.944
 mkdocs-material
 mkdocs-jupyter

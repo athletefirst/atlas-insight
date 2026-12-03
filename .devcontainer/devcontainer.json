@@ -60,9 +60,9 @@
 				"tamasfe.even-better-toml",
 				"ms-python.black-formatter",
 				"ms-python.debugpy",
-				"fwcd.kotlin",
 				"ms-toolsai.jupyter",
 				"bierner.markdown-mermaid",
+				"fwcd.kotlin",
 				"saoudrizwan.claude-dev"
 			]
 		}
@@ -70,7 +70,7 @@
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [9000],
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "pip3 --disable-pip-version-check --no-cache-dir install --upgrade -r ./atlas/requirements.txt",
+	"postCreateCommand": "pip3 --disable-pip-version-check --no-cache-dir install --upgrade -r ./atlas/requirements.txt && python -m kotlin_kernel fix-kernelspec-location",
 	// Comment out to connect as root instead.
 	"remoteUser": "vscode"
 }
