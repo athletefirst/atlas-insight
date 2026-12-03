@@ -158,9 +158,11 @@ Get the local environment and knowledge base to a point where you can start brai
 
 Start concept brainstorming with your agent by having it read the repository context first, challenge assumptions, and structure the rough idea rather than jumping straight into implementation:
 
+Resolve the Atlas repository root first: it may be the opened repository itself, `atlas/`, or `code/atlas/`, depending on the workspace and development environment. The prompts below use paths relative to that root.
+
 ```text
-Read code/README.md, code/docs/index.md, and existing files under code/docs/principles/, code/docs/glossary/, and code/docs/adr/.
-Act as a collaborative sparring partner to refine the concept in code/docs/index.md:
+Read README.md, docs/index.md, and existing files under docs/principles/, docs/glossary/, and docs/adr/.
+Act as a collaborative sparring partner to refine the concept in docs/index.md:
 
 1. Ask clarifying questions about goals, users, constraints, scope boundaries, and unknowns.
 2. Identify ambiguities, contradictions, or unvalidated assumptions in the current idea.
@@ -173,9 +175,9 @@ Do not write application code yet. Keep responses structured and concise.
 
 Once the concept is clearer, move to the next step with a follow-up prompt—for example:
 
-* **Glossary & Principles**: *"Summarize the agreed inquiry terms into `code/docs/glossary/` and draft candidate principles in `code/docs/principles/`."*
-* **Experimentation**: *"List the top hypotheses to test in `code/docs/notebooks/` and what evidence would validate or refute each."*
-* **Decision Recording**: *"Draft an ADR in `code/docs/adr/` for the key architectural choice we just narrowed down, including alternatives and consequences."*
+* **Glossary & Principles**: *"Summarize the agreed inquiry terms into `docs/glossary/` and draft candidate principles in `docs/principles/`."*
+* **Experimentation**: *"List the top hypotheses to test in `docs/notebooks/` and what evidence would validate or refute each."*
+* **Decision Recording**: *"Draft an ADR in `docs/adr/` for the key architectural choice we just narrowed down, including alternatives and consequences."*
 
 ---
 
@@ -185,15 +187,15 @@ When you are unsure what instruction to give next during **Concept**, **Design**
 
 ### 1. Concept Phase (Clarifying Direction & Scope)
 
-> *"Review `code/docs/index.md` and `code/docs/glossary/`. What critical questions are still unanswered before we can design a solution, and what is the smallest hypothesis we should test first in `code/docs/notebooks/`?"*
+> *"Resolve the Atlas repository root, then review `docs/index.md` and `docs/glossary/`. What critical questions are still unanswered before we can design a solution, and what is the smallest hypothesis we should test first in `docs/notebooks/`?"*
 
 ### 2. Design Phase (Bridging Evidence to ADRs & Principles)
 
-> *"Check our latest findings in `code/docs/notebooks/` alongside `code/docs/adr/` and `code/docs/principles/`. Are any decisions still implicit or undocumented? Propose the top 3 next design actions—such as writing an ADR, defining a pattern, or clarifying boundaries—and ask which one I want to tackle first."*
+> *"Check our latest findings in `docs/notebooks/` alongside `docs/adr/` and `docs/principles/`. Are any decisions still implicit or undocumented? Propose the top 3 next design actions—such as writing an ADR, defining a pattern, or clarifying boundaries—and ask which one I want to tackle first."*
 
 ### 3. Development Phase (Breaking Down & Validating Implementation)
 
-> *"Based on `code/docs/adr/` and `code/docs/principles/`, inspect the current codebase and tests. What is the single next vertical slice we should implement or verify, what edge cases could violate our principles, and what should our step-by-step plan be before editing code?"*
+> *"Based on `docs/adr/` and `docs/principles/`, inspect the current codebase and tests. What is the single next vertical slice we should implement or verify, what edge cases could violate our principles, and what should our step-by-step plan be before editing code?"*
 
 ---
 

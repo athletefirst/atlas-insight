@@ -9,9 +9,11 @@
 
 !!! info "📌 Role of This Document (Shared Starting Point for Humans & AI Agents)"
     - **Purpose**: Defines the project-specific problem statement, target users, scope, and success criteria for the **Atlas of Insight** instance built in this repository.
-    - **Platform Protocol**: Follow `code/operations/ai_development_pipeline.md` for environment topology, Qdrant MCP (`atlas_of_insight`) memory conventions, and GitHub Copilot / Cline collaboration rules.
+    - **Platform Protocol**: Follow `operations/ai_development_pipeline.md` for environment topology, Qdrant MCP (`atlas_of_insight`) memory conventions, and GitHub Copilot / Cline collaboration rules.
     - **Agent Directive**: GitHub Copilot and Cline must check alignment with the goals, constraints, and success criteria defined here before making design, experiment, or implementation decisions.
     - **Working Language**: Feel free to fill out this template and converse with your AI agents in whichever language your team prefers.
+
+> **Workspace paths**: Resolve the Atlas repository root as the directory containing `README.md`, `docs/`, `src/`, and `tests/`. Depending on the environment, it may be the opened repository itself, `atlas/`, or `code/atlas/`. Paths in this document are relative to that root.
 
 ---
 
@@ -21,23 +23,23 @@ Since this repository is a template, start by asking your agent to review the dr
 
 ### Starter Prompt 1: Initial Concept Sparring (Inquiry Handling Example)
 ```text
-Read code/README.md, code/docs/index.md, and code/operations/ai_development_pipeline.md.
+Resolve the Atlas repository root, then read README.md, docs/index.md, and operations/ai_development_pipeline.md.
 Act as a collaborative sparring partner to help me shape this Atlas of Insight inquiry-handling assistant for customer support:
 
 1. Ask clarifying questions about inquiry channels, ticket types, SLA targets, escalation rules, and sensitive data (PII).
 2. Point out gaps, edge cases, or unvalidated assumptions in the draft concept.
 3. Propose concrete options and trade-offs (e.g., retrieval strategy, confidence thresholds, human-in-the-loop review) without locking in premature decisions.
-4. Recommend what hypotheses we should test first in code/docs/notebooks/poc_feasibility.ipynb before writing application code.
+4. Recommend what hypotheses we should test first in docs/notebooks/poc_feasibility.ipynb before writing application code.
 
 ```
 
 ### Starter Prompt 2: Turning Brainstorming into Structured Layers
 
 ```text
-Based on our discussion so far, help me populate code/docs/index.md for Atlas of Insight and suggest:
-1. Key domain terms to define in code/docs/glossary/ (e.g., ticket, triage, escalation, SLA, grounded response).
-2. Candidate design principles or non-functional requirements for code/docs/principles/.
-3. Which architectural choices warrant an ADR in code/docs/adr/.
+Based on our discussion so far, help me populate docs/index.md for Atlas of Insight and suggest:
+1. Key domain terms to define in docs/glossary/ (e.g., ticket, triage, escalation, SLA, grounded response).
+2. Candidate design principles or non-functional requirements for docs/principles/.
+3. Which architectural choices warrant an ADR in docs/adr/.
 
 ```
 
@@ -65,7 +67,7 @@ Based on our discussion so far, help me populate code/docs/index.md for Atlas of
 
 ### 2.2 Success Criteria & Verification Metrics (Measured as Evidence)
 
-Define quantitative or qualitative targets to evaluate in Phase 0 (`code/docs/notebooks/`) and automated tests:
+Define quantitative or qualitative targets to evaluate in Phase 0 (`docs/notebooks/`) and automated tests:
 
 | Aspect | Target / Acceptance Threshold | Verification Method |
 | --- | --- | --- |
@@ -80,11 +82,11 @@ Define quantitative or qualitative targets to evaluate in Phase 0 (`code/docs/no
 
 ### 3.1 In Scope (Feature Units)
 
-Define feature units that Cline can break down into detailed designs (`code/docs/details/`) and implement in `code/src/`:
+Define feature units that Cline can break down into detailed designs (`docs/details/`) and implement in `src/`:
 
 1. **`ingest` (Knowledge Ingestion & Indexing)**
-* Index versioned support policies and rules (`code/docs/knowledge/policies/`) with effective date and status metadata
-* Index FAQs, runbooks, or historical inquiry references (`code/docs/knowledge/catalog/`) with clean metadata
+* Index versioned support policies and rules (`docs/knowledge/policies/`) with effective date and status metadata
+* Index FAQs, runbooks, or historical inquiry references (`docs/knowledge/catalog/`) with clean metadata
 
 
 2. **`retrieval_tools` (Domain Retrieval Tools)**
@@ -126,7 +128,7 @@ flowchart LR
 
 ## 5. Technical Hypotheses & Verification Plan (Phase 0: Jupyter PoC)
 
-List hypotheses to validate in `code/docs/notebooks/poc_feasibility.ipynb` before locking in ADRs and design principles:
+List hypotheses to validate in `docs/notebooks/poc_feasibility.ipynb` before locking in ADRs and design principles:
 
 * [ ] **Hypothesis 1**: Does `bge-m3` embedding retrieval return relevant FAQs, runbooks, or past inquiry references within Top-K for phrased or ambiguous customer questions?
 * [ ] **Hypothesis 2**: Can `qwen2.5:7b` reliably distinguish policy/rule checks from FAQ/reference lookups and invoke the appropriate tools?
@@ -136,8 +138,8 @@ List hypotheses to validate in `code/docs/notebooks/poc_feasibility.ipynb` befor
 
 ## 6. Navigation
 
-* **Setup & Health-Check Checklist**: `code/operations/setup_checklist.md`
-* **AI Development Pipeline & Protocol**: `code/operations/ai_development_pipeline.md`
-* **Design Principles & Non-Functional Requirements**: `code/docs/principles/`
-* **Architecture Decision Records**: `code/docs/adr/`
-* **Experiments & Evidence Notebooks**: `code/docs/notebooks/`
+* **Setup & Health-Check Checklist**: `operations/setup_checklist.md`
+* **AI Development Pipeline & Protocol**: `operations/ai_development_pipeline.md`
+* **Design Principles & Non-Functional Requirements**: `docs/principles/`
+* **Architecture Decision Records**: `docs/adr/`
+* **Experiments & Evidence Notebooks**: `docs/notebooks/`

@@ -14,6 +14,10 @@
     - **For AI Agents (GitHub Copilot / Cline)**: Shared platform specification defining infrastructure topology, service endpoints, knowledge design, Qdrant MCP (`atlas_of_insight`) memory classification rules, and the automated workflow connecting **Evidence → Design (ADR / Principles) → Implementation** (*refer to `@docs/index.md` for each project's specific vision and requirements*).
     - **Language Policy**: While this template repository is maintained in English for broad distribution, **end users and teams are encouraged to write project documents, prompts, memory entries, and agent conversations in whichever language is most natural and productive for them.**
 
+### Workspace Root & Path References
+
+The Atlas repository root is the directory containing `README.md`, `docs/`, `src/`, and `tests/`. It may be the opened workspace itself, `atlas/`, or `code/atlas/`, depending on the development environment. Paths in this document are repository-root-relative unless an explicit container path is shown. The included Dev Container configuration mounts the repository at `/home/vscode/dev/code/atlas`.
+
 ---
 
 ## 1. Concept & Philosophy: Separating Knowledge Layers and AI Roles

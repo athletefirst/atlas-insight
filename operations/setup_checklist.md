@@ -4,6 +4,8 @@
     - **For Developers (Humans)**: Step-by-step setup and verification guide for bringing up the platform (Host Ollama + Docker Compose + VS Code Dev Container + Qdrant MCP + MkDocs) and confirming end-to-end connectivity.
     - **For AI Agents (Cline)**: Automated health-check and diagnostic runbook aligned with `@operations/ai_development_pipeline.md` for verifying service and MCP server readiness before development or when troubleshooting issues.
 
+Resolve the Atlas repository root as the directory containing `README.md`, `docs/`, `src/`, and `tests/`. Depending on the environment, it may be the opened repository itself, `atlas/`, or `code/atlas/`. Run repository commands from that root; the included Dev Container mounts it at `/home/vscode/dev/code/atlas`.
+
 ---
 
 ## Step 1: Prepare & Verify Ollama on the Host OS

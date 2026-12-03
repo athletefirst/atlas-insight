@@ -5,12 +5,14 @@ markdown
 
 本ドキュメントは、**Windows（Intel Iris Xe + RAM 32GB）** 環境において、ローカルLLM（Ollama）とナレッジベース（`Atlas of Insight` + Qdrant）を連携させ、VS Code上の自律型エージェント（Cline）でAndroidアプリ（Kotlin / Jetpack Compose）の設計・実装・テストを行うための構成・セットアップ手順書です。
 
+Atlas of Insight のリポジトリルートは、開発環境によってワークスペース直下、`atlas/`、または `code/atlas/` になります。以降の `<atlas-root>` は、`README.md`、`docs/`、`src/` を含む Atlas リポジトリのルートを表します。パスを使うときは、実際の配置を確認して読み替えてください。
+
 ---
 
 ## 1. 全体アーキテクチャと役割分担
 
 * **Windows ホスト（Ollama）**: Intel Iris Xe（Vulkan）を用いてLLM推論およびEmbedding（`bge-m3`）を実行。
-* **Docker（`atlas/` 配下）**:
+* **Docker（`<atlas-root>/` 配下）**:
   * `dev`: Python 3 開発環境（VS Code Dev Container）
   * `qdrant`: ベクトルデータベース（ポート `6333`）
   * `open-webui`: ブラウザ上のナレッジ探索・PDF登録UI（ポート `3080`）
@@ -24,7 +26,7 @@ markdown
 MyAndroidApp/                       # 親リポジトリ（VS Code / Android Studio で開く）
 ├── .gitmodules
 ├── .clinerules                     # Cline用開発・RAG運用ルール
-├── atlas/                          # 「Atlas of Insight」リポジトリ（git submodule）
+├── atlas/                          # または code/atlas/。Atlas of Insight リポジトリ
 │   ├── docker-compose.yml          # Dockerサービス定義
 │   ├── mcp-qdrant/
 │   │   └── server.py               # Ollama連携 Qdrant MCPサーバー
@@ -96,20 +98,23 @@ ollama pull bge-m3
 
 ## 3. リポジトリとサブモジュールの配置
 
-Androidアプリのルートフォルダで `Atlas of Insight` を `atlas/` にサブモジュールとして追加します。
+Androidアプリのルートフォルダで `Atlas of Insight` を `atlas/` または `code/atlas/` にサブモジュールとして追加します。チーム内で配置を統一し、以降は選択した場所を `<atlas-root>` として扱います。
 
 ```powershell
 cd C:\path\to\MyAndroidApp
+# どちらか一方を選ぶ
 git submodule add <atlas-of-insightのGitリポジトリURL> atlas
+# または: git submodule add <atlas-of-insightのGitリポジトリURL> code/atlas
 git add .gitmodules atlas
-git commit -m "Add Atlas of Insight at root/atlas as git submodule"
+# または: git add .gitmodules code/atlas
+git commit -m "Add Atlas of Insight as a git submodule"
 ```
 
 ---
 
 ## 4. Docker 環境（Qdrant + Open WebUI + MCPサーバー）
 
-### 4.1. カスタムMCPサーバー（`atlas/mcp-qdrant/server.py`）
+### 4.1. カスタムMCPサーバー（`<atlas-root>/mcp-qdrant/server.py`）
 Windowsホスト上の Ollama（`http://docker.internal`）の `bge-m3` を使用してベクトル化し、Qdrant と通信するサーバーです。
 
 ```python
@@ -192,7 +197,9 @@ if __name__ == "__main__":
     mcp.run(transport="sse", host="0.0.0.0", port=8000)
 ```
 
-### 4.2. `atlas/docker-compose.yml`
+### 4.2. `<atlas-root>/docker-compose.yml`
+
+次の例はコンテナ内で `code/atlas/` にマウントする構成です。`atlas/` を使う場合は、バインド先と Dev Container の `workspaceFolder` を同じレイアウトに合わせてください。
 
 ```yaml
 services:
@@ -205,7 +212,9 @@ services:
       args:
         VARIANT: "3"
     volumes:
-      - ..:/home/vscode/dev/atlas:cached
+      - ..:/home/vscode/dev/code/atlas:cached
+      # atlas/ を使う場合は上の行を次に置き換える:
+      # - ..:/home/vscode/dev/atlas:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
       - ./dev/.continue:/home/vscode/dev/.continue:cached
     extra_hosts:
@@ -332,7 +341,7 @@ Cline 上部の **MCP Servers** ＞ **Configure MCP Servers** を開き、以下
 ## 1. ナレッジ検索・蓄積（Qdrant RAG）
 - 設計・アルゴリズム選定・センサー実装を行う前に、必ず `atlas-qdrant` の `qdrant_find` ツールで過去の知見やADRを検索すること。
 - 曖昧な表現（「手ブレ」「ズレ」「電池持ち」等）の相談を受けた場合は、専門用語（「ノイズ・ローパスフィルタ」「ドリフト補正」「サンプリングレート・省電力」等）に言い換えて検索すること。
-- 実験や単体テストで重要な知見が得られた場合は、`qdrant_store` でQdrantへ保存し、あわせて `atlas/docs/adr/` にMarkdown形式でADRを作成すること。
+- 実験や単体テストで重要な知見が得られた場合は、`qdrant_store` でQdrantへ保存し、あわせて `<atlas-root>/docs/adr/` にMarkdown形式でADRを作成すること。
 
 ## 2. アーキテクチャ・Kotlin / Jetpack Compose 規約
 - Clean Architecture + MVVM + 単方向データフロー（UiState / UiEvent）を厳守すること。
@@ -346,17 +355,17 @@ Cline 上部の **MCP Servers** ＞ **Configure MCP Servers** を開き、以下
 ## 7. 日常の開発ワークフロー
 
 1. **設計（VS Code / Cline `Plan` モード）**:
-   * `qdrant_find` で `atlas` の知見を検索し、`docs/` や `atlas/docs/adr/` に設計案・アルゴリズム方針をまとめる。
+   * `qdrant_find` で Atlas の知見を検索し、Androidアプリ側の `docs/` や `<atlas-root>/docs/adr/` に設計案・アルゴリズム方針をまとめる。
 2. **実装・自動検証（VS Code / Cline `Act` モード）**:
    * 設計書に基づき Kotlin / Jetpack Compose コードと JUnit テストを実装し、`./gradlew testDebugUnitTest` が通るまで自律修正させる。
 3. **実機検証（Android Studio）**:
    * Android Studio に切り替えてビルドし、実機センサーでの動作・精度・メモリ負荷を計測。
 4. **知見の還元**:
 コードは注意してご使用ください。
-• 実機テストで得られた最適パラメータや知見を qdrant_store と atlas/docs/adr/ に記録し、サブモジュールをコミットする。
+• 実機テストで得られた最適パラメータや知見を qdrant_store と `<atlas-root>/docs/adr/` に記録し、サブモジュールをコミットする。
 
 <FollowUp>
 この構築ガイドをベースに、次に用意しておくと便利なツールも作成できます：
-* `atlas/docs/` 配下の既存MarkdownやNotebookを一括で `atlas_of_insight` コレクションへ投入する **初期同期スクリプト（`sync_docs.py`）**
+* `<atlas-root>/docs/` 配下の既存MarkdownやNotebookを一括で `atlas_of_insight` コレクションへ投入する **初期同期スクリプト（`sync_docs.py`）**
 * 最初の開発タスクとして投げる **Androidセンサーアプリの要件定義書テンプレート**
 </FollowUp>

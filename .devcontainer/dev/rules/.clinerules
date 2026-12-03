@@ -4,9 +4,10 @@
 
 Treat the **Atlas of Insight knowledge base root** as the workspace base:
 - The base directory is the directory that contains `README.md`, `docs/`, `src/`, and `tests/`.
-- Use `atlas/` or `code/atlas/` as the base folder.
-- Resolve the active base from the workspace layout or by locating `README.md`; do not assume only one absolute parent path.
+- Depending on the environment, the base may be the opened repository itself, `atlas/`, or `code/atlas/`.
+- In a parent-workspace layout, resolve the base by locating the directory containing the marker files above; do not assume one folder name or absolute parent path.
 - Use paths relative to the knowledge base root, such as `docs/index.md`, `src/`, and `tests/`.
+- Never add `atlas/` or `code/atlas/` to a path after the root has been resolved.
 - Never encode a mount name or absolute base path in file references.
 - If the base folder moves or is renamed, no path changes are needed; only the resolution of the knowledge base root changes.
 
