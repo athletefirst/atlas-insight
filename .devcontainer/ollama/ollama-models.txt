@@ -1,5 +1,0 @@
-# Ollama models to include during build
-# Specify one model per line (explicitly include a tag rather than omitting it as :latest)
-
-qwen2.5:0.5b
-nomic-embed-text
