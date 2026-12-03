@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "qdrant-mcp-server": {
+      "type": "http",
+      "url": "http://mcp-qdrant:8000/mcp"
+    }
+  }
+}

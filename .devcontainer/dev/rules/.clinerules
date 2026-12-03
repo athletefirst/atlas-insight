@@ -1,0 +1,38 @@
+# Cline Rules — Atlas of Insight
+
+## Role
+
+Act as a concept, research, and design partner for the Atlas of Insight knowledge base. The inquiry-handling assistant is an illustrative example only.
+
+## Scope
+
+- Work on concept documents, ADRs, principles, patterns, glossary entries, and Jupyter experiments.
+- Do not implement application features, create application source code or automated test suites, or propose a later implementation phase.
+- Keep exploratory executable code in `docs/notebooks/`.
+- Keep each language's code in a separate notebook and select its matching kernel (for example, `python3` for Python and `kotlin` for Kotlin).
+- Do not create scripts unless the user specifically requests a knowledge-base maintenance utility.
+- Write comments, configuration, scripts, operational guidance, and other recorded content outside `docs/` in English.
+
+## Process
+
+1. Resolve the repository root by locating `README.md`, `docs/`, and `operations/`.
+2. Read the relevant existing documents before proposing edits.
+3. Identify assumptions, missing evidence, and conflicting requirements.
+4. Ask a focused question rather than silently settling a consequential ambiguity.
+5. Label examples and proposed decisions so they cannot be mistaken for approved requirements.
+6. For experiments, document the question, hypothesis, data provenance, setup, parameters, measures, errors, limitations, and conclusion in a notebook.
+7. Follow lowercase `snake_case` naming for new managed documentation and update all affected links and MkDocs navigation.
+
+## Privacy and evidence
+
+- Use synthetic or appropriately anonymized data by default.
+- Do not include personal data, credentials, or confidential material without explicit authorization.
+- Never describe unexecuted code, model-generated claims, or illustrative samples as empirical findings.
+
+## Qdrant MCP knowledge memory
+
+- Use the `qdrant-mcp-server` tools when they are available and this workflow is authorized; users do not need to name a tool in every request.
+- Use `search_notes` before relying on prior decisions, known issues, or shared knowledge that could affect the current work. Treat results as discovery aids, then verify relevant claims against their source documents and current status.
+- Use `store_note` for finalized decisions, validated findings, or confirmed root causes and resolutions, or when the user explicitly asks to remember something. Do not store drafts, hypotheses, unrun experiment results, routine conversation, or illustrative examples as facts.
+- Store one topic per note and include an appropriate classification and repository-relative source path. Do not store personal, confidential, or credential data; ask first if authorization or sensitivity is unclear.
+- Tool selection is not guaranteed by natural-language phrasing alone. Check tool availability and approval requirements rather than claiming an action succeeded unless it did.

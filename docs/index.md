@@ -1,311 +1,96 @@
-# Atlas of Insight
-## Overview
+# Atlas of Insight: Project Concept
 
-![Code License](https://img.shields.io/badge/code-Apache%202.0-blue)
-![Knowledge License](https://img.shields.io/badge/knowledge-CC%20BY--SA%204.0-green)
-![Docs](https://img.shields.io/badge/docs-MkDocs-blue)
-![Notebook](https://img.shields.io/badge/notebook-Kotlin-orange)
-![ADR](https://img.shields.io/badge/ADR-Decision%20Records-purple)
+## Purpose of this document
 
-*From evidence to insight, from insight to principles.*
+This file is the project-specific concept brief for an Atlas of Insight knowledge base. The inquiry-handling assistant described below is an **illustrative example**, not a confirmed product requirement or a record of validated evidence. Replace or adapt it when using this template.
 
-**Where observations become insights, insights become decisions, and decisions become principles.**
+The workspace is for concept framing, empirical exploration in Jupyter, and design knowledge. It does not include an application implementation phase. Keep experimental code in `docs/notebooks/`; do not create application source or automated test suites here.
 
-Atlas of Insight is a living atlas of observations, experiments, architectural decisions, domain knowledge, and evolving design principles.
+## Example problem space
 
-It combines executable notebooks, Architecture Decision Records (ADRs), documentation, and local LLM-powered knowledge tools into a unified knowledge system.
+### Observation to validate
 
-Rather than treating AI as a source of truth, Atlas of Insight uses local LLMs as collaborative tools for exploration, organization, validation, and continuous refinement of knowledge grounded in evidence and experience.
+Support staff may need to consult policy documents, product guidance, and prior cases while handling customer inquiries. It is not yet established that a knowledge assistant would improve the speed, consistency, or quality of this work.
 
-## Vision
+### Example users and scenarios
 
-Knowledge should not remain as isolated observations, temporary notes, or forgotten decisions.
+- **Potential users:** customer-support agents, policy owners, and support operations leads.
+- **Potential scenarios:** locating applicable guidance, reviewing similar cases, preparing a response draft, and identifying cases that need specialist attention.
 
-Atlas of Insight exists to transform:
+These are prompts for discovery. Confirm the actual users, workflow, and pain points before treating them as project requirements.
 
-```text
-Observation
-    ↓
-Experiment
-    ↓
-Evidence
-    ↓
-Insight
-    ↓
-Decision (ADR)
-    ↓
-Principle
-    ↓
-Reusable Knowledge
-```
+## Goals and non-goals
 
-into a durable and reusable knowledge system.
+### Goals for the knowledge work
 
-## Philosophy
+- Clarify the problem, users, constraints, and non-goals.
+- Identify assumptions that can be investigated with small, reproducible notebook experiments.
+- Record observations separately from measured evidence, interpretations, and decisions.
+- Maintain traceable ADRs, principles, patterns, and domain terminology.
 
-### Evidence Before Opinion
-
-Insights should emerge from observations, measurements, experiments, and accumulated experience whenever possible.
-
-### Insight Before Rules
-
-Rules, conventions, and design patterns should evolve from validated insights rather than assumptions.
-
-### Decisions Deserve Context
-
-Architectural decisions are valuable only when their rationale, alternatives, evidence, and consequences are preserved.
+### Example solution goals to investigate
 
-### Knowledge Evolves
+- Find relevant, currently applicable support guidance.
+- Make the source and uncertainty of retrieved information visible.
+- Explore whether response drafts can be grounded in approved sources.
+- Identify cases where a human specialist should review or take over.
 
-Principles are not immutable truths.
+### Workspace non-goals
 
-They grow through experimentation, reflection, feedback, and accumulated experience.
+- Building or maintaining a deployable application.
+- Creating application source directories or automated test suites.
+- Treating model output, synthetic data, or an unrun notebook as validated evidence.
+- Assuming that a particular model, database, retrieval method, or threshold has been selected.
 
-### Human + AI Collaboration
+## Questions and assumptions
 
-Atlas of Insight is designed for both human understanding and AI-assisted knowledge discovery.
+Use this section to track open questions. Add an owner or review date when useful.
 
-Knowledge should be:
+| Topic | Question or assumption | Status |
+| --- | --- | --- |
+| Users | Who handles the inquiries, and who owns the source policies? | Open |
+| Sources | Which documents are authoritative, and how are revisions published? | Open |
+| Privacy | What customer or organizational data may be used in experiments? | Open |
+| Workflow | Is the intended output search guidance, a draft, triage, or some combination? | Open |
+| Oversight | Which actions or cases require human review? | Open |
+| Evaluation | What baseline and evidence would demonstrate useful improvement? | Open |
 
-- Discoverable
-- Traceable
-- Explainable
-- Reproducible
-- Reusable
+## Hypotheses for notebook experiments
 
-## Local AI Ecosystem
+These are candidate questions, not established findings:
 
-Atlas of Insight integrates with a local-first AI environment.
+1. A small curated set of representative inquiries and policies may be sufficient to compare candidate retrieval approaches.
+2. Showing source excerpts and document dates may help reviewers identify irrelevant or stale results.
+3. Ambiguous or unsupported inquiries may need an explicit escalation or abstention path.
 
-### AI Components
+For each experiment, record its data source, setup, parameters, metrics, error cases, limitations, and conclusion in a notebook under `docs/notebooks/`. Do not include real customer personal data; use synthetic or appropriately anonymized examples.
 
-- Ollama
-- Open WebUI
-- Qdrant
-- Continue
-- Kotlin Notebook
-- MkDocs Material
+## Candidate success measures
 
-### Purpose
+Set targets only after defining the users, baseline, evaluation set, and consequences of errors.
 
-The local AI ecosystem enables:
+| Measure | Example evaluation question | Target |
+| --- | --- | --- |
+| Retrieval relevance | Are useful sources present in the top results? | To be defined |
+| Source currency | Are outdated or superseded documents surfaced? | To be defined |
+| Grounding | Can reviewers trace draft claims to supplied sources? | To be defined |
+| Escalation | Are uncertain or policy-sensitive cases surfaced for review? | To be defined |
+| Usability | Can intended users find and assess information in their workflow? | To be defined |
 
-- Knowledge exploration
-- Knowledge retrieval (RAG)
-- Architecture review
-- Documentation discovery
-- ADR analysis
-- Principle refinement
-- Experiment review
+## Knowledge layers
 
-while keeping all knowledge and reasoning under local control.
+- **Evidence:** notebook experiments with methods, results, limitations, and conclusions.
+- **ADRs:** contextualized decisions with evidence, alternatives, and consequences. Mark illustrative examples clearly.
+- **Principles:** durable guidance that is independent of a single experiment.
+- **Patterns:** approaches that have been observed to work repeatedly; do not promote an unvalidated idea as a proven pattern.
+- **Glossary:** shared definitions for terms used in the example domain.
+- **Knowledge sources:** sample document templates only; they are not real support policies.
 
-## Repository Structure
+## Related documents
 
-```text
-atlas-of-insight/
+- [Design principles](principles/design_principles.md)
+- [Naming convention](principles/naming_convention.md)
+- [Glossary](glossary/inquiry_assistant_terms.md)
+- [Knowledge source templates](knowledge/readme.md)
 
-├ .devcontainer/
-│   └ devcontainer.json
-├ .vscode/
-│   ├ settings.json
-│   ├ tasks.json
-│   ├ launch.json
-│   └ extensions.json
-├ docs/
-│   ├ index.md
-│   │
-│   ├ principles/
-│   │   ├ DesignPrinciples.md
-│   │   ├ NamingConvention.md
-│   │   └ ArchitecturePrinciples.md
-│   │
-│   ├ patterns/
-│   │   ├ ResponsibilityDrivenDesign.md
-│   │   └ StateMachinePattern.md
-│   │
-│   ├ glossary/
-│   │   ├ Vocabulary.md
-│   │   └ UbiquitousLanguage.md
-│   │
-│   ├ adr/
-│   │   ├ ADR-0001-use-exiting.md
-│   │   ├ ADR-0002-domain-first.md
-│   │   └ ADR-0003-example.md
-│   │
-│   └ notebooks/
-│       ├ IdleDetection.ipynb
-│       ├ SensorAnalysis.ipynb
-│       ├ StrokeDetection.ipynb
-│       └ StateMachineExperiment.ipynb
-├ scripts/
-│
-├ docker-compose.yml
-├ mkdocs.yml
-├ requirements.txt
-│
-├ README.md
-├ NOTICE
-├ LICENSE
-└ LICENSE-docs
-```
-
-
-## Knowledge Layers
-
-### Principles
-
-Long-lived design philosophies and architectural beliefs.
-
-Examples:
-
-- Domain First
-- Responsibility First
-- Explicit Boundaries
-- Evidence Driven Design
-
-
-### ADRs
-
-Architecture Decision Records preserve important decisions and the reasoning behind them.
-
-Each ADR should include:
-
-- Context
-- Evidence
-- Decision
-- Alternatives
-- Consequences
-
-
-### Patterns
-
-Reusable approaches that emerge from successful implementations and repeated observations.
-
-Examples:
-
-- State Machine Modeling
-- Responsibility Driven Design
-- Domain Modeling Patterns
-
-
-### Glossary
-
-A shared and evolving vocabulary.
-
-The glossary establishes a common language for humans and AI systems.
-
-
-### Notebooks
-
-Executable knowledge artifacts.
-
-Examples:
-
-- Sensor analysis
-- Threshold calibration
-- Statistical evaluation
-- State machine validation
-- Algorithm comparison
-- Experimental studies
-
-Notebooks serve as the evidence layer of the repository.
-
-
-## Intended Workflow
-
-```text
-Question
-    ↓
-Observation
-    ↓
-Investigation
-    ↓
-Notebook
-    ↓
-Evidence
-    ↓
-Insight
-    ↓
-ADR
-    ↓
-Principle
-    ↓
-Knowledge Atlas
-```
-
-Over time, isolated findings become reusable knowledge, and reusable knowledge becomes shared understanding.
-
-
-## Technology Stack
-
-### Development
-
-- VS Code
-- Git
-- Continue
-- Jupyter Extension
-- Markdown
-
-### Documentation
-
-- MkDocs Material
-
-### Experimentation
-
-- Kotlin Notebook
-- Jupyter
-
-### AI
-
-- Ollama
-- Open WebUI
-- Qdrant
-
-
-## Licensing
-
-Atlas of Insight adoptsense 2.0.
-
-Examples:
-
-- Source code
-- Scripts
-- Templates
-- Docker assets
-- Automation
-- Dev Containers
-- VS Code configurations
-
-See:
-
-- LICENSE
-- https://www.apache.org/licenses/LICENSE-2.0
-
-
-### Knowledge Assets
-
-Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
-
-Examples:
-
-- README.md
-- Documentation
-- ADRs
-- Design Principles
-- Patterns
-- Glossaries
-- Notebooks
-- Research Notes
-- Knowledge Artifacts
-
-See:
-
-- LICENSE-docs
-- https://creativecommons.org/licenses/by-sa/4.0/
-- https://creativecommons.org/licenses/by-sa/4.0/legalcode
-
-
-## Maintainer
-
-Developed and maintained by **jp-rad**.
+Platform guidance is maintained separately in `operations/setup_checklist.md` and `operations/ai_development_pipeline.md`.

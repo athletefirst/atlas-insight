@@ -1,67 +1,86 @@
+# Ollama server URL running on the host machine
+x-ollama-url: &ollama_url http://host.docker.internal:11434
+
 services:
+  # Primary development environment container
   dev:
     image: "dev:python3"
     build:
       context: "."
       dockerfile: ./dev/Dockerfile
       args:
-        # Update 'VARIANT' to pick a Python version: 3, 3.10, 3.11, 3.12
-        # Available image variants: https://github.com/microsoft/vscode-dev-containers/blob/main/containers/python-3/README.md
         VARIANT: "3"
-        # Download Kotlin LSP for VS Code
-        # Available versions: https://github.com/Kotlin/kotlin-lsp/releases
-        DOWNLOAD_KOTLIN_LSP: "true"
-        KOTLIN_LSP_VERSION: "0.253.10629"
     volumes:
-      - ..:/home/vscode/dev/code:cached
+      # Mount project workspace and IDE/AI assistant configurations
+      - ..:/home/vscode/dev/atlas:cached
       - ./dev/.vscode:/home/vscode/dev/.vscode:cached
-      - ./dev/.continue:/home/vscode/dev/.continue:cached
+      - ./dev/rules/.clinerules:/home/vscode/dev/.clinerules:cached
+      - ./dev/rules/copilot-instructions.md:/home/vscode/dev/.github/copilot-instructions.md:cached
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     tty: true
     command: bash
 
-  ollama:
-    build:
-      context: "."
-      dockerfile: ./ollama/Dockerfile
-      args:
-        MODELS_FILE: ollama-models.txt
-    container_name: ollama
-    ports:
-      - "11434:11434"
-    mem_limit: 20g
-    memswap_limit: 20g
-    environment:
-      - OLLAMA_NUM_THREADS=4
-      - OLLAMA_KEEP_ALIVE=30m
-      - OLLAMA_MAX_LOADED_MODELS=1
-      - OLLAMA_NUM_PARALLEL=2
-    volumes:
-      - ollama:/root/.ollama
-
+  # Vector database for RAG and MCP memory
   qdrant:
     image: qdrant/qdrant
     container_name: qdrant
     ports:
-      - "6333:6333"
+      # Bind to localhost only to prevent external network exposure
+      - "127.0.0.1:6333:6333"
     volumes:
       - qdrant:/qdrant/storage
+    # Verify Qdrant HTTP port availability before starting dependent services
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/6333'"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
+  # Web UI for interacting with local Ollama models and Qdrant RAG
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
     container_name: open-webui
     ports:
-      - "3000:8080"
+      - "127.0.0.1:3080:8080"
     environment:
-      - OLLAMA_BASE_URL=http://ollama:11434
-      - WEBUI_AUTH=false
-      - VECTOR_DB=qdrant
-      - QDRANT_URI=http://qdrant:6333
+      OLLAMA_BASE_URL: *ollama_url
+      WEBUI_AUTH: "false"
+      VECTOR_DB: qdrant
+      QDRANT_URI: http://qdrant:6333
+      RAG_EMBEDDING_ENGINE: ollama
+      RAG_EMBEDDING_MODEL: bge-m3
+      RAG_OLLAMA_BASE_URL: *ollama_url
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
-      ollama:
-        condition: service_started
       qdrant:
-        condition: service_started
+        condition: service_healthy
 
+  # Custom FastMCP server bridging Cline and Qdrant
+  mcp-qdrant:
+    build:
+      context: ./mcp-qdrant
+    container_name: mcp-qdrant
+    working_dir: /app
+    volumes:
+      # Mount local source code for rapid iteration without rebuilding
+      - ./mcp-qdrant/app:/app
+    command: ["python", "server.py"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      COLLECTION_NAME: atlas_of_insight
+      OLLAMA_URL: *ollama_url
+      EMBEDDING_MODEL: bge-m3
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+# Named volume for persistent Qdrant vector storage
 volumes:
-  ollama:
   qdrant:
