@@ -1,4 +1,5 @@
 site_name: Atlas of Insight
+site_url: https://athletefirst.github.io/insight-atlas/
 
 exclude_docs: |
   notebooks/server.log
@@ -6,10 +7,17 @@ exclude_docs: |
 theme:
   name: material
 
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
 plugins:
   - search
   - mkdocs-jupyter:
-      execute: false
+      execute: true
       include_source: true
 
 nav:
@@ -31,3 +39,4 @@ nav:
   - Examples:
       - Python Hello World: notebooks/python_hello_world.ipynb
       - Kotlin Hello World: notebooks/kotlin_hello_world.ipynb
+      - Mermaid Example: notebooks/mermaid_example.md

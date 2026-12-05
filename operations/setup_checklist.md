@@ -22,7 +22,8 @@ atlas/
 │   ├── dev/
 │   │   ├── .vscode/
 │   │   │   ├── mcp.json
-│   │   │   ├── settings.json
+│   │   │   ├── launch.json
+│   │   │   └── settings.json
 │   │   ├── rules/
 │   │   │   ├── .clinerules
 │   │   │   └── copilot-instructions.md
@@ -124,6 +125,8 @@ docker compose -f .devcontainer/docker-compose.yml down
 
 ## 6. Preview the documentation
 
+In VS Code, choose **Run and Debug** and start **MkDocs: serve**. This configuration serves the site on port 8088.
+
 From the repository root in the Dev Container:
 
 ```bash
@@ -136,4 +139,4 @@ Open the forwarded port 8088 in a browser. To verify a static build:
 mkdocs build
 ```
 
-The Jupyter plugin is configured not to execute notebooks during documentation builds.
+The Jupyter plugin executes notebooks during documentation builds. The GitHub Pages workflow installs the Python and Kotlin kernels and Java 17 before building, so keep notebook cells reproducible and self-contained.

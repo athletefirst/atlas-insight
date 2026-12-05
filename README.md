@@ -38,6 +38,7 @@ atlas/
 │   ├── dev/
 │   │   ├── .vscode/
 │   │   │   ├── mcp.json
+│   │   │   ├── launch.json
 │   │   │   └── settings.json
 │   │   ├── rules/
 │   │   │   ├── .clinerules
@@ -80,6 +81,10 @@ The optional Compose stack runs Qdrant, Open WebUI, and the Qdrant MCP server; O
 3. Use `docs/notebooks/experiment_template.ipynb` to plan and record an experiment.
 4. Update an ADR, principle, pattern, or glossary entry only when its status and evidence are clear.
 5. Use `operations/ai_development_pipeline.md` for collaboration and knowledge-recording conventions.
+
+## Publishing
+
+The documentation is built and deployed to [GitHub Pages](https://athletefirst.github.io/insight-atlas/) when changes are pushed to `main`. Notebook cells run as part of the build. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. The workflow can also be started manually from the Actions tab.
 
 ## Licensing
 
