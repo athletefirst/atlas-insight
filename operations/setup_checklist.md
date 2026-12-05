@@ -139,4 +139,4 @@ Open the forwarded port 8088 in a browser. To verify a static build:
 mkdocs build
 ```
 
-The Jupyter plugin is configured not to execute notebooks during documentation builds.
+The Jupyter plugin executes notebooks during documentation builds. The GitHub Pages workflow installs the Python and Kotlin kernels and Java 17 before building, so keep notebook cells reproducible and self-contained.

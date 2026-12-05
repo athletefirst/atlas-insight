@@ -1,4 +1,5 @@
 site_name: Atlas of Insight
+site_url: https://athletefirst.github.io/insight-atlas/
 
 exclude_docs: |
   notebooks/server.log
