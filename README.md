@@ -84,7 +84,7 @@ The optional Compose stack runs Qdrant, Open WebUI, and the Qdrant MCP server; O
 
 ## Publishing
 
-The documentation is built and deployed to [GitHub Pages](https://athletefirst.github.io/insight-atlas/) when changes are pushed to `main`. Notebook cells run as part of the build. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. The workflow can also be started manually from the Actions tab.
+The documentation is built and deployed to [GitHub Pages](https://athletefirst.github.io/atlas-insight/) when changes are pushed to `main`. Notebook cells run as part of the build. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions**. The workflow can also be started manually from the Actions tab.
 
 ## Licensing
 
