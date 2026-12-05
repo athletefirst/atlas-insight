@@ -38,6 +38,7 @@ atlas/
 │   ├── dev/
 │   │   ├── .vscode/
 │   │   │   ├── mcp.json
+│   │   │   ├── launch.json
 │   │   │   └── settings.json
 │   │   ├── rules/
 │   │   │   ├── .clinerules

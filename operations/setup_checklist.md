@@ -22,7 +22,8 @@ atlas/
 │   ├── dev/
 │   │   ├── .vscode/
 │   │   │   ├── mcp.json
-│   │   │   ├── settings.json
+│   │   │   ├── launch.json
+│   │   │   └── settings.json
 │   │   ├── rules/
 │   │   │   ├── .clinerules
 │   │   │   └── copilot-instructions.md
@@ -123,6 +124,8 @@ docker compose -f .devcontainer/docker-compose.yml down
 - Record validated findings in an appropriate knowledge layer and update MkDocs navigation if adding a page.
 
 ## 6. Preview the documentation
+
+In VS Code, choose **Run and Debug** and start **MkDocs: serve**. This configuration serves the site on port 8088.
 
 From the repository root in the Dev Container:
 

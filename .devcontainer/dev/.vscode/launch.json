@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "MkDocs: serve",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "mkdocs",
+            "args": [
+                "serve",
+                "-a",
+                "0.0.0.0:8088"
+            ],
+            "cwd": "${workspaceFolder}/atlas",
+            "console": "integratedTerminal"
+        }
+    ]
+}
